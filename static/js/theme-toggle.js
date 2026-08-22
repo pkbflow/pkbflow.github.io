@@ -5,6 +5,14 @@
         return themes.includes(theme) ? theme : "light";
     }
 
+    // [FOUC 방지] DOM 파싱 전 HTML 태그에 테마 즉시 적용
+    const initialTheme = normalizeTheme(localStorage.getItem("theme") || "light");
+    if (initialTheme === "light") {
+        document.documentElement.removeAttribute("data-theme");
+    } else {
+        document.documentElement.setAttribute("data-theme", initialTheme);
+    }
+
     function formatLabel(theme) {
         return theme.charAt(0).toUpperCase() + theme.slice(1);
     }
@@ -40,21 +48,10 @@
         return normalizeTheme(localStorage.getItem("theme") || "light");
     }
 
-    // pagemod 기본 테마 토글 이벤트와 충돌 방지: 기존 #theme-toggle 리스너 제거
-    function killDefaultThemeToggle() {
-        const oldBtn = document.getElementById("theme-toggle");
-        if (!oldBtn) return;
-        // 기존 이벤트 리스너를 무력화하기 위해 clone으로 교체
-        const newBtn = oldBtn.cloneNode(true);
-        oldBtn.parentNode.replaceChild(newBtn, oldBtn);
-    }
-
     document.addEventListener("DOMContentLoaded", function () {
-        // 기본 테마 토글 이벤트 제거
-        killDefaultThemeToggle();
-
         const currentTheme = getSavedTheme();
-        applyTheme(currentTheme);
+        updateLabel(currentTheme);
+        updateActive(currentTheme);
 
         const dropdown = document.querySelector(".theme-dropdown");
         const button = document.getElementById("theme-toggle");

@@ -27,14 +27,14 @@ minify:
 params:
   env: production # to enable google analytics, opengraph, twitter-cards and schema.
   title: PkbFlow
-  description: "PkbFlow description"
+  description: "PkbFlow | 미들웨어 인프라, APM 및 시스템 엔지니어링 기술 스터디 로그"
   keywords: [Blog, Portfolio, PaperMod]
   author: PKB
   # author: ["Me", "You"] # multiple authors
-  images: ["<link or path of image for opengraph, twitter-cards>"]
+  # images: ["images/papermod-cover.png"]
   DateFormat: "January 2, 2006"
   defaultTheme: auto # dark, light
-  disableThemeToggle: false
+  disableThemeToggle: true
 
   ShowReadingTime: true
   ShowShareButtons: true
@@ -55,16 +55,16 @@ params:
   assets:
     # disableHLJS: true # to disable highlight.js
     # disableFingerprinting: true
-    favicon: "<link or path of image for opengraph, twitter-cards>"
-    favicon16x16: "<link or path of image for opengraph, twitter-cards>"
-    favicon32x32: "<link or path of image for opengraph, twitter-cards>"
-    apple_touch_icon: "<link or path of image for opengraph, twitter-cards>"
-    safari_pinned_tab: "<link or path of image for opengraph, twitter-cards>"
+    # favicon: "favicon.ico"
+    # favicon16x16: "favicon-16x16.png"
+    # favicon32x32: "favicon-32x32.png"
+    # apple_touch_icon: "apple-touch-icon.png"
+    # safari_pinned_tab: "safari-pinned-tab.svg"
 
   label:
     text: "Home"
-    icon: /apple-touch-icon.png
-    iconHeight: 35
+    # icon: /apple-touch-icon.png
+    # iconHeight: 35
 
   # profile-mode
   profileMode:
@@ -91,20 +91,20 @@ params:
            공부한 내용을 이해 중심으로 정리합니다.
 
   socialIcons:
-    - name: x
-      url: "https://x.com/"
+    # - name: x
+    #   url: "https://x.com/"
     # - name: stackoverflow
     #   url: "https://stackoverflow.com"
     - name: github
-      url: "https://github.com/"
+      url: "https://github.com/pkbflow"
 
   analytics:
-    google:
-      SiteVerificationTag: "XYZabc"
-    bing:
-      SiteVerificationTag: "XYZabc"
-    yandex:
-      SiteVerificationTag: "XYZabc"
+    # google:
+    #   SiteVerificationTag: "XYZabc"
+    # bing:
+    #   SiteVerificationTag: "XYZabc"
+    # yandex:
+    #   SiteVerificationTag: "XYZabc"
 
   cover:
     hidden: true # hide everywhere but not in structured data
@@ -112,7 +112,7 @@ params:
     hiddenInSingle: true # hide on single page
 
   editPost:
-    URL: "https://github.com/<path_to_repo>/content"
+    URL: "https://github.com/pkbflow/pkbflow.github.io/tree/main/content"
     Text: "Suggest Changes" # edit text
     appendFilePath: true # to append file path to Edit link
 
