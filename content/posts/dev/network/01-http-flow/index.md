@@ -1,11 +1,11 @@
 ---
-title: "[Kafka] Kafka 기본 개념"
+title: "[Network] HTTP 요청과 처리 흐름 (HTTP Flow)"
 date: 2026-03-30T18:48:13+09:00
-draft: false
+draft: true
 
 categories: ["dev"]
-tags: ["kafka", "message-queue", "stream"]
+tags: ["network", "http", "web"]
 
-description: "Kafka의 기본 개념과 구조 정리"
+description: "클라이언트 요청부터 서버 응답까지의 HTTP 통신 흐름 정리"
 toc: true
 ---

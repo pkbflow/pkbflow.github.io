@@ -1,7 +1,7 @@
 ---
 title: "[Kafka] Kafka 기본 개념"
 date: 2026-03-30T18:48:13+09:00
-draft: false
+draft: true
 
 categories: ["dev"]
 tags: ["kafka", "message-queue", "stream"]
