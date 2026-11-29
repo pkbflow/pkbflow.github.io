@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PkbFlow v2 — Lightweight Vanilla JS (Zero External Libraries)
+   PkbFlow v2 — Lightweight Vanilla JS (Zero External Libraries · Zero innerHTML)
    Theme Toggle · Code Copy · Reading Progress · Scroll-Spy TOC · Cmd+K Search
    ========================================================================== */
 
@@ -32,7 +32,7 @@
     });
   }
 
-  /* 2. Code Block Header + Copy Button Enhancement */
+  /* 2. Code Block Header + Copy Button Enhancement (Pure DOM API) */
   document.querySelectorAll(".prose .highlight, .prose > pre").forEach((block) => {
     if (block.closest(".code-wrap")) return;
     const codeEl = block.querySelector("code");
@@ -46,13 +46,22 @@
 
     const head = document.createElement("div");
     head.className = "code-head";
-    head.innerHTML = `<span>${lang}</span><button type="button" class="copy-btn">Copy</button>`;
+
+    const langSpan = document.createElement("span");
+    langSpan.textContent = lang;
+
+    const copyBtn = document.createElement("button");
+    copyBtn.type = "button";
+    copyBtn.className = "copy-btn";
+    copyBtn.textContent = "Copy";
+
+    head.appendChild(langSpan);
+    head.appendChild(copyBtn);
 
     block.parentNode.insertBefore(wrap, block);
     wrap.appendChild(head);
     wrap.appendChild(block);
 
-    const copyBtn = head.querySelector(".copy-btn");
     copyBtn.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(codeEl.innerText);
@@ -106,7 +115,7 @@
     );
   }
 
-  /* 5. Zero-Dependency Cmd+K Search (Loads /index.json lazily) */
+  /* 5. Zero-Dependency Cmd+K Search (Pure DOM API, Strict Same-Origin Path Guard) */
   const modal = document.getElementById("searchModal");
   const openBtn = document.getElementById("openSearch");
   const closeBtn = document.getElementById("closeSearch");
@@ -117,18 +126,25 @@
   let matches = [];
   let selectedIdx = 0;
 
-  function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, (ch) => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
-    }[ch]));
+  function toSafeRelPath(url) {
+    return typeof url === "string" && /^\/(?!\/)/.test(url) ? url : "/";
+  }
+
+  function showMessage(text) {
+    resultsEl.textContent = "";
+    const msg = document.createElement("div");
+    msg.className = "search-empty";
+    msg.textContent = text;
+    resultsEl.appendChild(msg);
   }
 
   async function loadIndex() {
     if (indexCache) return indexCache;
-    const url = modal?.getAttribute("data-index-url") || "/index.json";
+    const url = toSafeRelPath(modal?.getAttribute("data-index-url") || "/index.json");
     try {
-      const res = await fetch(url);
-      indexCache = await res.json();
+      const res = await fetch(url, { credentials: "same-origin" });
+      const data = await res.json();
+      indexCache = Array.isArray(data) ? data : [];
     } catch (_) {
       indexCache = [];
     }
@@ -140,29 +156,42 @@
     const list = indexCache || [];
     matches = !term
       ? list.slice(0, 10)
-      : list.filter((item) => {
-          const hay = [item.title, item.summary, item.track, ...(item.categories || []), ...(item.tags || [])]
-            .join(" ")
-            .toLowerCase();
-          return hay.includes(term);
-        }).slice(0, 15);
+      : list
+          .filter((item) => {
+            const hay = [item.title, item.summary, item.track, ...(item.categories || []), ...(item.tags || [])]
+              .join(" ")
+              .toLowerCase();
+            return hay.includes(term);
+          })
+          .slice(0, 15);
 
     selectedIdx = Math.min(selectedIdx, Math.max(0, matches.length - 1));
 
     if (!matches.length) {
-      resultsEl.innerHTML = `<div class="search-empty">"${escapeHtml(q)}"에 해당하는 글이 없습니다.</div>`;
+      showMessage(`"${q}"에 해당하는 글이 없습니다.`);
       return;
     }
 
-    resultsEl.innerHTML = matches
-      .map(
-        (m, i) => `
-        <a href="${escapeHtml(m.permalink)}" class="search-item ${i === selectedIdx ? "is-selected" : ""}">
-          <strong>${escapeHtml(m.title)}</strong>
-          <span>${escapeHtml((m.track || "tech").toUpperCase())} · ${escapeHtml((m.categories || []).join(", ") || "Post")} · ${escapeHtml(m.date)}</span>
-        </a>`
-      )
-      .join("");
+    const frag = document.createDocumentFragment();
+    matches.forEach((m, i) => {
+      const a = document.createElement("a");
+      a.href = toSafeRelPath(m.permalink);
+      a.className = i === selectedIdx ? "search-item is-selected" : "search-item";
+
+      const strong = document.createElement("strong");
+      strong.textContent = m.title || "";
+
+      const meta = document.createElement("span");
+      const cats = Array.isArray(m.categories) && m.categories.length ? m.categories.join(", ") : "Post";
+      meta.textContent = `${(m.track || "tech").toUpperCase()} · ${cats} · ${m.date || ""}`;
+
+      a.appendChild(strong);
+      a.appendChild(meta);
+      frag.appendChild(a);
+    });
+
+    resultsEl.textContent = "";
+    resultsEl.appendChild(frag);
   }
 
   async function openSearch() {
@@ -170,7 +199,7 @@
     modal.classList.add("is-open");
     input.value = "";
     selectedIdx = 0;
-    resultsEl.innerHTML = `<div class="search-empty">검색 인덱스 불러오는 중...</div>`;
+    showMessage("검색 인덱스 불러오는 중...");
     await loadIndex();
     renderResults("");
     setTimeout(() => input.focus(), 10);
@@ -213,7 +242,7 @@
       renderResults(input.value);
     } else if (e.key === "Enter" && matches[selectedIdx]) {
       e.preventDefault();
-      window.location.href = matches[selectedIdx].permalink;
+      window.location.href = toSafeRelPath(matches[selectedIdx].permalink);
     }
   });
 })();
