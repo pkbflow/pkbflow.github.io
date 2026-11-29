@@ -100,12 +100,47 @@ hugo server
 브라우저에서 `http://localhost:1313/`을 열어 PC/모바일 화면(`F12`)과 다크모드를 확인합니다.  
 초안(`draft: true`) 글까지 같이 보려면 `hugo server -D`를 실행합니다.
 
-### 2) 실제 배포 (`main` 브랜치 Push)
+### 2) 커밋 메시지 표준 양식
+
+모든 커밋은 아래 통일된 양식을 사용합니다. (`.gitmessage` 템플릿 파일로 저장소에 포함되어 있습니다.)
+
+```text
+<type>(<scope>): <변경 내용 한 줄 요약>
+```
+
+| Type | 용도 | 예시 |
+|---|---|---|
+| `post` | 새 글 작성 | `post(container): Docker vs Podman vs containerd 비교 글 추가` |
+| `edit` | 기존 글 내용 수정·보완 | `edit(kubernetes): Deployment 예제 및 오타 수정` |
+| `ui` | 디자인·레이아웃·CSS/JS 변경 | `ui(theme): 자체 4번 Bento 테마 적용 및 PaperMod 제거` |
+| `ads` | 광고 슬롯·수익화 설정 | `ads(config): 글 하단 광고 슬롯 활성화` |
+| `sec` | 보안 강화·취약점 대응 | `sec(js): 인라인 스크립트 및 innerHTML 제거` |
+| `chore` | 설정(`hugo.yaml`)·문서·CI | `chore(docs): 블로그 운영 및 커밋 가이드 추가` |
+
+* **Scope 예시**: `kubernetes`, `container`, `sql`, `sports`, `review`, `theme`, `js`, `config`, `docs`, `ci`
+* Git 기본 템플릿으로 등록해 두려면 최초 1회 실행:
+  ```powershell
+  git config commit.template .gitmessage
+  ```
+
+### 3) 실제 배포 (`main` 브랜치 Push)
+
+**방법 A: `publish.ps1` 도우미 사용 (권장 — Hugo 빌드 검증 후 표준 커밋 자동 생성)**
+
+```powershell
+# 커밋만 하기
+.\publish.ps1 post container "Docker Compose 실무 팁 추가"
+
+# Hugo 빌드 검증 + 표준 커밋 + 원격 푸시 한 번에
+.\publish.ps1 post container "Docker Compose 실무 팁 추가" -Push
+```
+
+**방법 B: 직접 Git 명령어 실행**
 
 ```powershell
 git status
 git add .
-git commit -m "post: 새 글 제목 추가"
+git commit -m "post(container): Docker Compose 실무 팁 추가"
 git push origin main
 ```
 

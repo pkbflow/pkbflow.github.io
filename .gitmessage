@@ -1,0 +1,14 @@
+# <type>(<scope>): <변경 내용 한 줄 요약>
+#
+# === Type 목록 ===
+# post  : 새 글 작성         (예: post(container): Docker vs Podman 비교 글 추가)
+# edit  : 기존 글 수정·보완  (예: edit(kubernetes): Deployment 예제 보완)
+# ui    : 디자인·레이아웃    (예: ui(theme): 자체 Bento 테마 적용)
+# ads   : 광고 슬롯·설정     (예: ads(config): 하단 광고 슬롯 활성화)
+# sec   : 보안 강화·대응     (예: sec(js): 인라인 스크립트 및 innerHTML 제거)
+# chore : 설정·문서·CI 관리  (예: chore(docs): 운영 가이드 및 커밋 양식 추가)
+#
+# === Scope 예시 ===
+# Tech: kubernetes, container, sql, java, apm
+# Life: sports, hobby, review, book, daily
+# Site: theme, js, config, docs, ci
