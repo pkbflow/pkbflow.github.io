@@ -1,0 +1,78 @@
+/* ==========================================================================
+   PkbFlow v2 — Design Tokens (Option 04 Tech Magazine Bento)
+   Zero External CDN · 색상/간격/폰트를 이 파일 한 곳에서 관리합니다.
+   ========================================================================== */
+
+:root {
+  --font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "D2Coding", ui-monospace,
+    SFMono-Regular, Consolas, monospace;
+
+  /* Light Theme (Default) */
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --subtle: #f1f5f9;
+  --hover: #f8fafc;
+  --text: #111827;
+  --text-2: #4b5563;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+
+  /* Section Accents (Tech = Indigo, Life = Warm Amber) */
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-soft: #eef2ff;
+  --accent-border: #c7d2fe;
+
+  --life-accent: #b45309;
+  --life-soft: #fef3c7;
+  --life-border: #fcd34d;
+
+  /* Code & Callout */
+  --code-bg: #0f172a;
+  --code-head: #1e293b;
+  --code-text: #e2e8f0;
+  --inline-code-bg: #eef2ff;
+  --inline-code-text: #3730a3;
+
+  --ad-bg: #f8fafc;
+  --ad-border: #cbd5e1;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 10px 26px rgba(15, 23, 42, 0.07);
+}
+
+[data-theme="dark"] {
+  --bg: #090b10;
+  --surface: #121620;
+  --subtle: #1a2030;
+  --hover: #1e2536;
+  --text: #f3f4f6;
+  --text-2: #cbd5e1;
+  --muted: #94a3b8;
+  --border: #202736;
+  --border-strong: #313b50;
+
+  --accent: #818cf8;
+  --accent-hover: #a5b4fc;
+  --accent-soft: rgba(129, 140, 248, 0.14);
+  --accent-border: rgba(129, 140, 248, 0.34);
+
+  --life-accent: #fbbf24;
+  --life-soft: rgba(251, 191, 36, 0.14);
+  --life-border: rgba(251, 191, 36, 0.34);
+
+  --code-bg: #0d1117;
+  --code-head: #161b22;
+  --code-text: #e2e8f0;
+  --inline-code-bg: #1e2536;
+  --inline-code-text: #a5b4fc;
+
+  --ad-bg: #0e121a;
+  --ad-border: #2a3447;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.42);
+}

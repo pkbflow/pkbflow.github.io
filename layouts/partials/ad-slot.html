@@ -1,0 +1,17 @@
+{{- /* 중앙 격리 광고 슬롯 파셜: hugo.yaml의 params.ads 설정으로 단독 제어 */ -}}
+{{- $enabled := site.Params.ads.enabled | default false -}}
+{{- $preview := site.Params.ads.preview | default false -}}
+{{- $class := .class | default "" -}}
+{{- $label := .label | default "AD" -}}
+{{- $name := .name | default "Ad Slot" -}}
+
+{{- if $enabled -}}
+  <div class="ad-slot is-live {{ $class }}" data-ad-slot="{{ .slot }}">
+    {{/* 실제 AdSense/애드핏 승인 후 여기에 <ins class="adsbygoogle" ...></ins> 코드를 삽입합니다. */}}
+  </div>
+{{- else if $preview -}}
+  <div class="ad-slot {{ $class }}" data-ad-slot="{{ .slot }}">
+    <span class="ad-label">{{ $label }}</span>
+    <span class="ad-name">{{ $name }}</span>
+  </div>
+{{- end -}}

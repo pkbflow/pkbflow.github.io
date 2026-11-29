@@ -1,102 +1,37 @@
-<header class="header">
-    <nav class="nav">
-        <div class="logo">
-            {{- $label_text := (site.Params.label.text | default site.Title) }}
-            {{- if site.Title }}
-            <a href="{{ "" | absLangURL }}" accesskey="h" title="{{ $label_text }} (Alt + H)">
-                {{- if site.Params.label.icon }}
-                {{- $img := resources.Get site.Params.label.icon }}
-                {{- if $img }}
-                    {{- $processableFormats := (slice "jpg" "jpeg" "png" "tif" "bmp" "gif") -}}
-                    {{- if hugo.IsExtended -}}
-                        {{- $processableFormats = $processableFormats | append "webp" -}}
-                    {{- end -}}
-                    {{- $prod := (hugo.IsProduction | or (eq site.Params.env "production")) }}
-                    {{- if and (in $processableFormats $img.MediaType.SubType) (eq $prod true)}}
-                        {{- if site.Params.label.iconHeight }}
-                            {{- $img = $img.Resize (printf "x%d" site.Params.label.iconHeight) }}
-                        {{ else }}
-                            {{- $img = $img.Resize "x30" }}
-                        {{- end }}
-                    {{- end }}
-                    <img src="{{ $img.Permalink }}" alt="" aria-label="logo"
-                        height="{{- site.Params.label.iconHeight | default "30" -}}">
-                {{- else }}
-                <img src="{{- site.Params.label.icon | absURL -}}" alt="" aria-label="logo"
-                    height="{{- site.Params.label.iconHeight | default "30" -}}">
-                {{- end -}}
-                {{- else if hasPrefix site.Params.label.iconSVG "<svg" }}
-                    {{ site.Params.label.iconSVG | safeHTML }}
-                {{- end -}}
-                {{- $label_text -}}
-            </a>
-            {{- end }}
-            <div class="logo-switches">
-                
-                <div class="theme-dropdown">
-                    <button id="theme-toggle" type="button" aria-label="Select theme" onclick="return false;">
-                        <span id="theme-label">Light</span>
-                        <span class="theme-caret">▾</span>
-                    </button>
-                
-                    <ul id="theme-menu" class="theme-menu" role="menu">
-                        <li data-theme="light" role="menuitem">Light</li>
-                        <li data-theme="dark" role="menuitem">Dark</li>
-                        <li data-theme="red" role="menuitem">Red</li>
-                        <li data-theme="blue" role="menuitem">Blue</li>
-                    </ul>
-                </div>
-                
-                {{- if (not site.Params.disableLangToggle) }}
-                    {{- $lang := .Lang}}
-                    {{- $separator := or $label_text (not site.Params.disableThemeToggle)}}
-                    {{- with site.Home.Translations }}
-                    <ul class="lang-switch">
-                        {{- if $separator }}<li>|</li>{{ end }}
-                        {{- range . -}}
-                        {{- if ne $lang .Lang }}
-                        <li>
-                            <a href="{{- .Permalink -}}" title="{{ .Language.Params.languageAltTitle | default (.Language.LanguageName | emojify) | default (.Lang | title) }}"
-                                aria-label="{{ .Language.LanguageName | default (.Lang | title) }}">
-                                {{- if (and site.Params.displayFullLangName (.Language.LanguageName)) }}
-                                {{- .Language.LanguageName | emojify -}}
-                                {{- else }}
-                                {{- .Lang | title -}}
-                                {{- end -}}
-                            </a>
-                        </li>
-                        {{- end -}}
-                        {{- end}}
-                    </ul>
-                    {{- end }}
-                {{- end }}
-            </div>
-        </div>
-        {{- $currentPage := . }}
-        <ul id="menu">
-            {{- range site.Menus.main }}
-            {{- $menu_item_url := (cond (strings.HasSuffix .URL "/") .URL (printf "%s/" .URL) ) | absLangURL }}
-            {{- $page_url:= $currentPage.Permalink | absLangURL }}
-            {{- $is_search := eq (site.GetPage .KeyName).Layout `search` }}
-            <li>
-                <a href="{{ .URL | absLangURL }}" title="{{ .Title | default .Name }} {{- cond $is_search (" (Alt + /)" | safeHTMLAttr) ("" | safeHTMLAttr ) }}"
-                {{- cond $is_search (" accesskey=/" | safeHTMLAttr) ("" | safeHTMLAttr ) }}>
-                    <span {{- if eq $menu_item_url $page_url }} class="active" {{- end }}>
-                        {{- .Pre }}
-                        {{- .Name -}}
-                        {{ .Post -}}
-                    </span>
-                    {{- if (findRE "://" .URL) }}&nbsp;
-                    <svg fill="none" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round"
-                        stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" height="12" width="12">
-                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path>
-                        <path d="M15 3h6v6"></path>
-                        <path d="M10 14L21 3"></path>
-                    </svg>
-                    {{- end }}
-                </a>
-            </li>
-            {{- end }}
-        </ul>
+{{- $rel := .RelPermalink -}}
+{{- $isHome := .IsHome -}}
+{{- $isTech := or (hasPrefix $rel "/tech/") (and (eq .Section "posts") (ne (lower (.Params.track | default "tech")) "life")) -}}
+{{- $isLife := or (hasPrefix $rel "/life/") (and (eq .Section "posts") (eq (lower (.Params.track | default "tech")) "life")) -}}
+{{- $isAbout := hasPrefix $rel "/about/" -}}
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="{{ "/" | relURL }}" class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>{{ site.Params.brandName | default site.Title }}</span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Primary navigation">
+      <a href="{{ "/" | relURL }}" class="nav-link{{ if $isHome }} is-active{{ end }}">All</a>
+      <a href="{{ "/tech/" | relURL }}" class="nav-link{{ if $isTech }} is-active{{ end }}">Tech</a>
+      <a href="{{ "/life/" | relURL }}" class="nav-link is-life{{ if $isLife }} is-active{{ end }}">Life</a>
+      <a href="{{ "/about/" | relURL }}" class="nav-link{{ if $isAbout }} is-active{{ end }}">About</a>
     </nav>
+
+    <div class="header-actions">
+      <button type="button" class="pill-btn" id="openSearch" aria-label="검색 열기 (Ctrl+K)">
+        <span aria-hidden="true">⌕</span>
+        <span class="search-txt">Search</span>
+        <span class="kbd">⌘K</span>
+      </button>
+      <button type="button" class="pill-btn" id="themeToggle" aria-label="다크/라이트 테마 전환" title="테마 전환">◐</button>
+    </div>
+  </div>
+
+  <nav class="nav-mobile" aria-label="Mobile navigation">
+    <a href="{{ "/" | relURL }}" class="nav-link{{ if $isHome }} is-active{{ end }}">All</a>
+    <a href="{{ "/tech/" | relURL }}" class="nav-link{{ if $isTech }} is-active{{ end }}">Tech</a>
+    <a href="{{ "/life/" | relURL }}" class="nav-link is-life{{ if $isLife }} is-active{{ end }}">Life</a>
+    <a href="{{ "/about/" | relURL }}" class="nav-link{{ if $isAbout }} is-active{{ end }}">About</a>
+  </nav>
 </header>

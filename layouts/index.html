@@ -1,0 +1,96 @@
+{{ define "main" }}
+{{- $allPosts := where site.RegularPages "Section" "posts" -}}
+{{- $sorted := $allPosts.ByDate.Reverse -}}
+{{- $techPosts := slice -}}
+{{- $lifePosts := slice -}}
+{{- range $sorted -}}
+  {{- if eq (lower (.Params.track | default "tech")) "life" -}}
+    {{- $lifePosts = $lifePosts | append . -}}
+  {{- else -}}
+    {{- $techPosts = $techPosts | append . -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* Featured Hero: pinned: true 글 우선, 없으면 최신 글 1개 */ -}}
+{{- $pinned := where $sorted "Params.pinned" true -}}
+{{- $hero := cond (gt (len $pinned) 0) (index $pinned 0) (index $sorted 0) -}}
+
+{{- $paginator := .Paginate $sorted -}}
+
+{{- if eq $paginator.PageNumber 1 -}}
+  {{- with $hero -}}
+  {{- $heroLife := eq (lower (.Params.track | default "tech")) "life" -}}
+  <section class="bento">
+    <a href="{{ .RelPermalink }}" class="bento-hero{{ if $heroLife }} is-life{{ end }}">
+      <div>
+        <span class="eyebrow{{ if $heroLife }} is-life{{ end }}">
+          {{ if .Params.pinned }}Pinned{{ else }}Latest{{ end }} · {{ if $heroLife }}Life{{ else }}Tech{{ end }}{{ with .Params.categories }} · {{ index . 0 }}{{ end }}
+        </span>
+        <h1>{{ .Title }}</h1>
+        <p>{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 130 }}{{ end }}</p>
+      </div>
+      <div class="hero-foot">
+        <span>{{ .Date.Format "2006.01.02" }} · {{ .ReadingTime }} min read</span>
+        <span class="hero-cta">Read Article →</span>
+      </div>
+    </a>
+
+    <div class="bento-box">
+      <span class="eyebrow">PkbFlow Archive</span>
+      <h2>IT 실무 + 일상·취미·리뷰 기록</h2>
+      <p>상단 탭에서 개발 글(Tech)과 비개발 글(Life)을 나누어 볼 수 있습니다.</p>
+      <div class="topic-groups">
+        <div class="topic-line">
+          <span class="t-head">TECH</span>
+          {{- range site.Params.techTopics }}<span class="s-tag">{{ . }}</span>{{ end -}}
+        </div>
+        <div class="topic-line">
+          <span class="t-head is-life">LIFE</span>
+          {{- range site.Params.lifeTopics }}<span class="s-tag">{{ . }}</span>{{ end -}}
+        </div>
+      </div>
+    </div>
+
+    <div class="bento-box">
+      <span class="eyebrow">Archive Status</span>
+      <div class="stat-row">
+        <div class="stat-cell"><strong>{{ len $techPosts }}</strong><span>Tech</span></div>
+        <div class="stat-cell"><strong>{{ len $lifePosts }}</strong><span>Life</span></div>
+        <div class="stat-cell"><strong>{{ len $sorted }}</strong><span>Total</span></div>
+      </div>
+    </div>
+  </section>
+  {{- end -}}
+
+  {{- if and (or site.Params.ads.enabled site.Params.ads.preview) site.Params.ads.top -}}
+    {{ partial "ad-slot.html" (dict "slot" "top" "class" "ad-banner" "label" "AD · TOP" "name" "Home Responsive Banner") }}
+  {{- end -}}
+{{- end -}}
+
+<div class="toolbar">
+  <div class="chips">
+    <a href="{{ "/" | relURL }}" class="chip is-active"><span>All</span><small>{{ len $sorted }}</small></a>
+    {{- range $name, $taxonomy := site.Taxonomies.categories -}}
+    <a href="{{ $taxonomy.Page.RelPermalink }}" class="chip"><span>{{ $taxonomy.Page.Title }}</span><small>{{ len $taxonomy }}</small></a>
+    {{- end -}}
+  </div>
+  <span class="toolbar-meta">Page {{ $paginator.PageNumber }} / {{ $paginator.TotalPages }} · {{ len $sorted }} posts</span>
+</div>
+
+{{- if gt (len $paginator.Pages) 0 -}}
+<section class="cards-grid">
+  {{- range $idx, $page := $paginator.Pages -}}
+    {{ partial "post-card.html" $page }}
+    {{- if and (or site.Params.ads.enabled site.Params.ads.preview) site.Params.ads.infeed (or (eq $idx 2) (eq $idx 6)) -}}
+      {{ partial "ad-slot.html" (dict "slot" "infeed" "class" "ad-infeed-card" "label" "AD · IN-FEED" "name" "In-Feed Native Card") }}
+    {{- end -}}
+  {{- end -}}
+</section>
+{{ partial "pagination.html" $paginator }}
+{{- else -}}
+<div class="empty-state">
+  <h2>아직 발행된 글이 없습니다</h2>
+  <p><code>content/posts/</code>에 첫 마크다운 글을 작성해 보세요.</p>
+</div>
+{{- end -}}
+{{ end }}

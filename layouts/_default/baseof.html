@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ if .IsHome }}{{ site.Title }} — {{ site.Params.author }} Engineering &amp; Life Archive{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}" />
+  <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}" />
+  <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}" />
+  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}" />
+  <meta property="og:url" content="{{ .Permalink }}" />
+  <link rel="canonical" href="{{ .Permalink }}" />
+  {{ with .OutputFormats.Get "RSS" }}
+  <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}" />
+  {{ end }}
+
+  <!-- Early theme init to prevent flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("pkbflow-theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Bundled Self-Owned CSS (Zero External CDN) -->
+  {{- $tokens := resources.Get "css/tokens.css" -}}
+  {{- $main := resources.Get "css/main.css" -}}
+  {{- $syntax := resources.Get "css/syntax.css" -}}
+  {{- $css := slice $tokens $main $syntax | resources.Concat "css/bundle.css" | minify | fingerprint -}}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" />
+
+  {{/* 중앙 광고 스크립트: params.ads.enabled 가 true이고 adsenseClient가 설정된 경우에만 로드 */}}
+  {{- if and site.Params.ads.enabled site.Params.ads.adsenseClient -}}
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.Params.ads.adsenseClient }}" crossorigin="anonymous"></script>
+  {{- end -}}
+</head>
+<body>
+  {{ if .IsPage }}<div class="reading-progress" id="readingProgress" aria-hidden="true"></div>{{ end }}
+
+  {{/* Wide Desktop Side Rails (1440px+ only, 중앙 스위치 제어) */}}
+  {{- if and (or site.Params.ads.enabled site.Params.ads.preview) site.Params.ads.sideRails -}}
+  <div class="side-rail side-rail-left">{{ partial "ad-slot.html" (dict "slot" "rail-left" "label" "AD · RAIL" "name" "Left Side Rail (160×600)") }}</div>
+  <div class="side-rail side-rail-right">{{ partial "ad-slot.html" (dict "slot" "rail-right" "label" "AD · RAIL" "name" "Right Side Rail (160×600)") }}</div>
+  {{- end -}}
+
+  {{ partial "header.html" . }}
+
+  <main class="site-main">
+    <div class="container">
+      {{ block "main" . }}{{ end }}
+    </div>
+  </main>
+
+  {{ partial "footer.html" . }}
+  {{ partial "search-modal.html" . }}
+
+  {{- $js := resources.Get "js/main.js" | minify | fingerprint -}}
+  <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+</body>
+</html>

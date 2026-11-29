@@ -1,0 +1,11 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© {{ now.Year }} {{ site.Params.brandName | default site.Title }} · Self-owned Hugo Theme</span>
+    <span>
+      <a href="{{ "/categories/" | relURL }}">Categories</a> ·
+      <a href="{{ "/tags/" | relURL }}">Tags</a> ·
+      <a href="{{ "/index.xml" | relURL }}">RSS</a>
+      {{- with site.Params.github }} · <a href="{{ . }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>{{ end -}}
+    </span>
+  </div>
+</footer>

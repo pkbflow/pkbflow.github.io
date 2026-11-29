@@ -1,0 +1,16 @@
+{{ define "main" }}
+<section class="section-head">
+  <span class="eyebrow">TAXONOMY</span>
+  <h1>{{ .Title }}</h1>
+  <p>주제별·태그별로 정리된 글 목록입니다.</p>
+</section>
+
+<div class="terms-grid">
+  {{- range .Data.Terms.ByCount -}}
+  <a href="{{ .Page.RelPermalink }}" class="term-card">
+    <span>{{ .Page.Title }}</span>
+    <small>{{ .Count }}</small>
+  </a>
+  {{- end -}}
+</div>
+{{ end }}

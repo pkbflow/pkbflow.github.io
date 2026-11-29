@@ -1,0 +1,43 @@
+{{ define "main" }}
+{{- $track := lower (.Params.track | default "tech") -}}
+{{- $isLife := eq $track "life" -}}
+{{- $allPosts := where site.RegularPages "Section" "posts" -}}
+{{- $filtered := slice -}}
+{{- range $allPosts.ByDate.Reverse -}}
+  {{- $pTrack := lower (.Params.track | default "tech") -}}
+  {{- if eq $pTrack $track -}}
+    {{- $filtered = $filtered | append . -}}
+  {{- end -}}
+{{- end -}}
+
+<section class="section-head">
+  <span class="eyebrow{{ if $isLife }} is-life{{ end }}">{{ upper $track }} ARCHIVE</span>
+  <h1>{{ .Title }}</h1>
+  <p>{{ .Description }}</p>
+</section>
+
+{{- if gt (len $filtered) 0 -}}
+{{- $paginator := .Paginate $filtered -}}
+<div class="toolbar">
+  <div class="chips">
+    <span class="chip is-active{{ if $isLife }} is-life{{ end }}"><span>{{ .Title }}</span><small>{{ len $filtered }}</small></span>
+  </div>
+  <span class="toolbar-meta">Page {{ $paginator.PageNumber }} / {{ $paginator.TotalPages }} · {{ len $filtered }} posts</span>
+</div>
+
+<section class="cards-grid">
+  {{- range $idx, $page := $paginator.Pages -}}
+    {{ partial "post-card.html" $page }}
+    {{- if and (or site.Params.ads.enabled site.Params.ads.preview) site.Params.ads.infeed (or (eq $idx 2) (eq $idx 6)) -}}
+      {{ partial "ad-slot.html" (dict "slot" "infeed" "class" "ad-infeed-card" "label" "AD · IN-FEED" "name" "In-Feed Native Card") }}
+    {{- end -}}
+  {{- end -}}
+</section>
+{{ partial "pagination.html" $paginator }}
+{{- else -}}
+<div class="empty-state">
+  <h2>{{ .Title }} 영역은 첫 글을 기다리고 있습니다</h2>
+  <p>마크다운 상단에 <code>track: "{{ $track }}"</code>와 <code>categories: ["Sports"]</code> 등을 적어 발행하면 이곳에 자동으로 표시됩니다.</p>
+</div>
+{{- end -}}
+{{ end }}

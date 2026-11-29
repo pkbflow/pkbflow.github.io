@@ -1,0 +1,23 @@
+{{- $c := site.Params.comments -}}
+{{- if and $c.enabled $c.repo $c.repoId $c.categoryId -}}
+<section class="comments-wrap" aria-label="댓글">
+  <h3 class="comments-title">댓글 (Comments)</h3>
+  <div id="giscus-wrapper">
+    <script src="https://giscus.app/client.js"
+            data-repo="{{ $c.repo }}"
+            data-repo-id="{{ $c.repoId }}"
+            data-category="{{ $c.category | default "General" }}"
+            data-category-id="{{ $c.categoryId }}"
+            data-mapping="{{ $c.mapping | default "pathname" }}"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="{{ $c.lang | default "ko" }}"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </div>
+</section>
+{{- end -}}

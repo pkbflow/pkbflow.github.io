@@ -1,0 +1,105 @@
+{{ define "main" }}
+{{- $isPost := eq .Section "posts" -}}
+{{- $track := lower (.Params.track | default "tech") -}}
+{{- $isLife := eq $track "life" -}}
+{{- $hasToc := and $isPost (ne .Params.toc false) (in .TableOfContents "<li>") -}}
+
+<div class="article-layout{{ if not $hasToc }} no-toc{{ end }}">
+  <article class="article-shell">
+    {{- if $isPost -}}
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ "/" | relURL }}">All</a>
+      <span>/</span>
+      <a href="{{ printf "/%s/" $track | relURL }}">{{ if $isLife }}Life{{ else }}Tech{{ end }}</a>
+      {{- with .Params.categories -}}
+        <span>/</span>
+        <span>{{ index . 0 }}</span>
+      {{- end -}}
+    </nav>
+    {{- end -}}
+
+    <header>
+      <h1 class="article-title">{{ .Title }}</h1>
+      {{- if $isPost -}}
+      <div class="article-meta">
+        <span class="cat-pill{{ if $isLife }} is-life{{ end }}">
+          {{ if $isLife }}LIFE{{ else }}TECH{{ end }}{{ with .Params.categories }} · {{ index . 0 }}{{ end }}
+        </span>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+        <span>·</span>
+        <span>{{ .ReadingTime }} min read</span>
+        {{- with .Params.tags -}}
+          <span>·</span>
+          {{- range . }}<a href="{{ printf "/tags/%s/" (. | urlize) | relURL }}">#{{ . }}</a>{{ end -}}
+        {{- end -}}
+      </div>
+      {{- end -}}
+    </header>
+
+    {{- if $hasToc -}}
+    <details class="toc-mobile">
+      <summary>목차 보기 (On this page)</summary>
+      <nav class="toc-nav">{{ .TableOfContents }}</nav>
+    </details>
+    {{- end -}}
+
+    {{- if and $isPost (or site.Params.ads.enabled site.Params.ads.preview) site.Params.ads.top -}}
+      {{ partial "ad-slot.html" (dict "slot" "top" "class" "ad-banner" "label" "AD · TOP" "name" "Article Top Banner") }}
+    {{- end -}}
+
+    <div class="prose">
+      {{ .Content }}
+    </div>
+
+    {{- if and $isPost (or site.Params.ads.enabled site.Params.ads.preview) site.Params.ads.bottom -}}
+      {{ partial "ad-slot.html" (dict "slot" "bottom" "class" "ad-banner" "label" "AD · BOTTOM" "name" "Article Bottom Banner") }}
+    {{- end -}}
+
+    {{- if $isPost -}}
+      {{- $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse -}}
+      {{- $prev := false -}}
+      {{- $next := false -}}
+      {{- range $i, $p := $posts -}}
+        {{- if eq $p.Permalink $.Permalink -}}
+          {{- if gt $i 0 }}{{ $next = index $posts (sub $i 1) }}{{ end -}}
+          {{- if lt (add $i 1) (len $posts) }}{{ $prev = index $posts (add $i 1) }}{{ end -}}
+        {{- end -}}
+      {{- end -}}
+
+      {{- if or $prev $next -}}
+      <nav class="prev-next" aria-label="이전/다음 포스트">
+        {{- if $prev -}}
+        <a href="{{ $prev.RelPermalink }}" class="pn-card">
+          <small>← Previous</small>
+          <strong>{{ $prev.Title }}</strong>
+        </a>
+        {{- else -}}<div></div>{{- end -}}
+
+        {{- if $next -}}
+        <a href="{{ $next.RelPermalink }}" class="pn-card is-next">
+          <small>Next →</small>
+          <strong>{{ $next.Title }}</strong>
+        </a>
+        {{- else -}}<div></div>{{- end -}}
+      </nav>
+      {{- end -}}
+
+      {{- if and site.Params.comments.enabled (ne .Params.comments false) -}}
+        {{ partial "comments.html" . }}
+      {{- end -}}
+    {{- end -}}
+  </article>
+
+  {{- if $hasToc -}}
+  <aside class="toc-aside" aria-label="목차">
+    <div class="toc-card">
+      <h3>On this page</h3>
+      <nav class="toc-nav">{{ .TableOfContents }}</nav>
+    </div>
+    {{- if and (or site.Params.ads.enabled site.Params.ads.preview) site.Params.ads.toc -}}
+      {{ partial "ad-slot.html" (dict "slot" "toc" "class" "ad-toc-box" "label" "AD · TOC" "name" "Sidebar Slot (220×220)") }}
+    {{- end -}}
+  </aside>
+  {{- end -}}
+</div>
+{{ end }}

@@ -1,0 +1,17 @@
+{{- $track := lower (.Params.track | default "tech") -}}
+{{- $isLife := eq $track "life" -}}
+<a href="{{ .RelPermalink }}" class="post-card{{ if $isLife }} is-life{{ end }}">
+  <div class="card-top">
+    <span class="cat-pill{{ if $isLife }} is-life{{ end }}">
+      {{ if $isLife }}LIFE{{ else }}TECH{{ end }}{{ with .Params.categories }} · {{ index . 0 }}{{ end }}
+    </span>
+    <span class="card-date">{{ .Date.Format "2006.01.02" }} · {{ .ReadingTime }} min</span>
+  </div>
+  <h2>{{ .Title }}</h2>
+  <p>{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 120 }}{{ end }}</p>
+  {{- with .Params.tags -}}
+  <div class="card-tags">
+    {{- range first 4 . }}<span>#{{ . }}</span>{{ end -}}
+  </div>
+  {{- end -}}
+</a>

@@ -1,16 +1,18 @@
 baseURL: "https://pkbflow.github.io/"
-title: "PkbFlow | Backend Study Log"
-pagination:
-  pagerSize: 5
-theme: PaperMod
-
-permalinks:
-  posts: /posts/:contentbasename/
-
+languageCode: "ko-kr"
+defaultContentLanguage: "ko"
+title: "PkbFlow"
 enableRobotsTXT: true
 buildDrafts: false
 buildFuture: false
 buildExpired: false
+
+# 100% 자체 테마 (외부 themes 서브모듈 없음)
+pagination:
+  pagerSize: 8
+
+permalinks:
+  posts: /posts/:contentbasename/
 
 outputs:
   home:
@@ -18,143 +20,66 @@ outputs:
     - RSS
     - JSON
 
-# googleAnalytics: UA-123-45
-
 minify:
   disableXML: true
   minifyOutput: true
 
-params:
-  env: production # to enable google analytics, opengraph, twitter-cards and schema.
-  title: PkbFlow
-  mainSections: ["posts"]
-  description: "PkbFlow | 미들웨어 인프라, APM 및 시스템 엔지니어링 기술 스터디 로그"
-  keywords: [Blog, Portfolio, PaperMod]
-  author: PKB
-  # author: ["Me", "You"] # multiple authors
-  # images: ["images/papermod-cover.png"]
-  DateFormat: "January 2, 2006"
-  defaultTheme: auto # dark, light
-  disableThemeToggle: true
-
-  ShowReadingTime: true
-  ShowShareButtons: true
-  ShowPostNavLinks: true
-  ShowBreadCrumbs: true
-  ShowCodeCopyButtons: true
-  ShowWordCount: true
-  ShowRssButtonInSectionTermList: true
-  UseHugoToc: true
-  disableSpecial1stPost: false
-  disableScrollToTop: false
-  comments: false
-  hidemeta: false
-  hideSummary: false
-  showtoc: false
-  tocopen: false
-
-  assets:
-    # disableHLJS: true # to disable highlight.js
-    # disableFingerprinting: true
-    # favicon: "favicon.ico"
-    # favicon16x16: "favicon-16x16.png"
-    # favicon32x32: "favicon-32x32.png"
-    # apple_touch_icon: "apple-touch-icon.png"
-    # safari_pinned_tab: "safari-pinned-tab.svg"
-
-  label:
-    text: "Home"
-    # icon: /apple-touch-icon.png
-    # iconHeight: 35
-
-  # profile-mode
-  profileMode:
-    enabled: false # needs to be explicitly set
-    title: ExampleSite
-    subtitle: "This is subtitle"
-    imageUrl: "<img location>"
-    imageWidth: 120
-    imageHeight: 120
-    imageTitle: my image
-    buttons:
-      - name: Posts
-        url: posts
-      - name: Tags
-        url: tags
-
-  # home-info mode
-  # homeInfoParams:
-  #   Title: "Hi there 👋"
-  #   Content: Welcome to my blog
-  homeInfoParams:
-    Title: "Backend Study Log"
-    Content: SQL · Kubernetes · 코딩테스트를 기록하는 개발 블로그입니다.  
-           공부한 내용을 이해 중심으로 정리합니다.
-
-  socialIcons:
-    # - name: x
-    #   url: "https://x.com/"
-    # - name: stackoverflow
-    #   url: "https://stackoverflow.com"
-    - name: github
-      url: "https://github.com/pkbflow"
-
-  analytics:
-    # google:
-    #   SiteVerificationTag: "XYZabc"
-    # bing:
-    #   SiteVerificationTag: "XYZabc"
-    # yandex:
-    #   SiteVerificationTag: "XYZabc"
-
-  cover:
-    hidden: true # hide everywhere but not in structured data
-    hiddenInList: true # hide on list pages and home
-    hiddenInSingle: true # hide on single page
-
-  editPost:
-    URL: "https://github.com/pkbflow/pkbflow.github.io/tree/main/content"
-    Text: "Suggest Changes" # edit text
-    appendFilePath: true # to append file path to Edit link
-
-  # for search
-  # https://fusejs.io/api/options.html
-  fuseOpts:
-    isCaseSensitive: false
-    shouldSort: true
-    location: 0
-    distance: 100
-    threshold: 0.2
-    minMatchCharLength: 2
-    limit: 10 # refer: https://www.fusejs.io/api/methods.html#search
-    # keys: ["title", "permalink", "summary", "content"]
-    keys: ["title", "summary", "content"]
-menu:
-  main:
-    - identifier: about
-      name: About
-      url: /about/
-      weight: 10
-    - identifier: categories
-      name: Categories
-      url: /categories/
-      weight: 20
-    - identifier: tags
-      name: Tags
-      url: /tags/
-      weight: 30
-    - identifier: search
-      name: Search
-      url: /search/
-      weight: 40
-
-# Read: https://github.com/adityatelange/hugo-PaperMod/wiki/FAQs#using-hugos-syntax-highlighter-chroma
-pygmentsUseClasses: true
 markup:
+  goldmark:
+    renderer:
+      unsafe: false # 보안: 마크다운 내 임의 raw HTML 차단
   highlight:
     noClasses: false
-    # anchorLineNos: true
-    # codeFences: true
-    # guessSyntax: true
-    # lineNos: true
-    # style: monokai
+    codeFences: true
+    guessSyntax: true
+    lineNos: false
+  tableOfContents:
+    startLevel: 2
+    endLevel: 3
+    ordered: false
+
+params:
+  env: production
+  author: "PKB"
+  brandName: "PkbFlow"
+  description: "IT 인프라·백엔드(Kubernetes, SQL, JVM, APM)와 일상·취미·리뷰를 함께 기록하는 개인 아카이브"
+  github: "https://github.com/pkbflow"
+
+  # 댓글 (Giscus) 중앙 제어
+  comments:
+    enabled: true
+    repo: "pkbflow/pkbflow.github.io"
+    repoId: "R_kgDOQa_Ybw"
+    category: "General"
+    categoryId: "DIC_kwDOQa_Yb84DEq0M"
+    mapping: "pathname"
+    lang: "ko"
+
+  # 광고 슬롯 중앙 Kill Switch
+  # enabled: true 시에만 실제 광고 스크립트 로드 / preview: true 시 레이아웃 자리 확인용 플레이스홀더 표시
+  ads:
+    enabled: false
+    preview: false
+    top: true
+    bottom: true
+    infeed: true
+    toc: true
+    sideRails: true
+    adsenseClient: "" # 예: "ca-pub-XXXXXXXXXXXXXXXX"
+
+  # 홈 Bento 프로필 카드 요약 태그
+  techTopics:
+    - "Container"
+    - "Kubernetes"
+    - "SQL"
+    - "Java / JVM"
+    - "APM"
+  lifeTopics:
+    - "Sports"
+    - "Hobby"
+    - "Review"
+    - "Book"
+
+taxonomies:
+  category: categories
+  tag: tags
