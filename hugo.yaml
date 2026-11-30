@@ -69,11 +69,12 @@ params:
 
   # 홈 Bento 프로필 카드 요약 태그
   techTopics:
+    - "Cloud"
     - "Container"
     - "Kubernetes"
-    - "SQL"
-    - "Java / JVM"
-    - "APM"
+    - "DevOps"
+    - "Middleware"
+    - "Database"
   lifeTopics:
     - "Sports"
     - "Hobby"
