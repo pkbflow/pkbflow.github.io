@@ -69,6 +69,7 @@ params:
 
   # 홈 Bento 프로필 카드 요약 태그
   techTopics:
+    - "AI"
     - "Cloud"
     - "Container"
     - "Kubernetes"
