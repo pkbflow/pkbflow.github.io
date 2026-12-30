@@ -45,6 +45,12 @@ params:
   description: "IT 인프라·백엔드(Kubernetes, SQL, JVM, APM)와 일상·취미·리뷰를 함께 기록하는 개인 아카이브"
   github: "https://github.com/pkbflow"
 
+  # 검색엔진 소유권 확인 (Google Search Console / 네이버 서치어드바이저)
+  # 각 콘솔에서 발급받은 HTML 메타 태그의 content="..." 값만 넣으면 자동 반영됩니다.
+  seo:
+    googleSiteVerification: "ceAb09CbzzRMoRdo4zNFAhEkZq1JUeHlfP-k3yxuzGk"
+    naverSiteVerification: "e83d78de2c3401c36a69c919113ac906e98922ba"
+
   # 댓글 (Giscus) 중앙 제어
   comments:
     enabled: true
