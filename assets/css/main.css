@@ -405,7 +405,18 @@ img { max-width: 100%; height: auto; border-radius: 10px; }
 }
 .page-btn:hover:not(.is-disabled) { border-color: var(--accent); color: var(--accent); }
 .page-btn.is-active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.page-btn.is-active:hover { color: #fff; }
 .page-btn.is-disabled { opacity: 0.4; pointer-events: none; }
+.page-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 36px;
+  color: var(--muted);
+  font-size: 13px;
+  user-select: none;
+}
 
 /* ==========================================================================
    Article Reading View (Single Post + Sticky TOC + Mobile Accordion TOC)
@@ -797,4 +808,6 @@ img { max-width: 100%; height: auto; border-radius: 10px; }
   .article-shell { padding: 18px 16px; border-radius: 12px; }
   .prose pre { font-size: 12.5px; padding: 12px 13px; }
   .prose th, .prose td { padding: 8px 10px; font-size: 13px; }
+  .page-txt { display: none; }
+  .page-btn { padding: 0 9px; min-width: 34px; height: 34px; }
 }

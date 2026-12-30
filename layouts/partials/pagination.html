@@ -1,19 +1,35 @@
 {{- if gt .TotalPages 1 -}}
+{{- $cur := .PageNumber -}}
+{{- $total := .TotalPages -}}
+{{- $window := 2 -}}
 <nav class="pagination" aria-label="페이지 이동">
   {{- if .HasPrev -}}
-    <a class="page-btn" href="{{ .Prev.URL }}">← 이전</a>
+    <a class="page-btn" href="{{ .First.URL }}" aria-label="첫 페이지" title="첫 페이지"><span aria-hidden="true">«</span><span class="page-txt"> 처음</span></a>
+    <a class="page-btn" href="{{ .Prev.URL }}" aria-label="이전 페이지" title="이전 페이지"><span aria-hidden="true">‹</span><span class="page-txt"> 이전</span></a>
   {{- else -}}
-    <span class="page-btn is-disabled">← 이전</span>
+    <span class="page-btn is-disabled" aria-disabled="true"><span aria-hidden="true">«</span><span class="page-txt"> 처음</span></span>
+    <span class="page-btn is-disabled" aria-disabled="true"><span aria-hidden="true">‹</span><span class="page-txt"> 이전</span></span>
   {{- end -}}
 
+  {{- $lastShown := 0 -}}
   {{- range .Pagers -}}
-    <a class="page-btn{{ if eq .PageNumber $.PageNumber }} is-active{{ end }}" href="{{ .URL }}">{{ .PageNumber }}</a>
+    {{- $p := .PageNumber -}}
+    {{- $show := or (le $total 7) (eq $p 1) (eq $p $total) (and (ge $p (sub $cur $window)) (le $p (add $cur $window))) -}}
+    {{- if $show -}}
+      {{- if and (gt $lastShown 0) (gt (sub $p $lastShown) 1) -}}
+        <span class="page-ellipsis" aria-hidden="true">…</span>
+      {{- end -}}
+      <a class="page-btn{{ if eq $p $cur }} is-active{{ end }}" href="{{ .URL }}"{{ if eq $p $cur }} aria-current="page"{{ end }}>{{ $p }}</a>
+      {{- $lastShown = $p -}}
+    {{- end -}}
   {{- end -}}
 
   {{- if .HasNext -}}
-    <a class="page-btn" href="{{ .Next.URL }}">다음 →</a>
+    <a class="page-btn" href="{{ .Next.URL }}" aria-label="다음 페이지" title="다음 페이지"><span class="page-txt">다음 </span><span aria-hidden="true">›</span></a>
+    <a class="page-btn" href="{{ .Last.URL }}" aria-label="마지막 페이지" title="마지막 페이지"><span class="page-txt">끝 </span><span aria-hidden="true">»</span></a>
   {{- else -}}
-    <span class="page-btn is-disabled">다음 →</span>
+    <span class="page-btn is-disabled" aria-disabled="true"><span class="page-txt">다음 </span><span aria-hidden="true">›</span></span>
+    <span class="page-btn is-disabled" aria-disabled="true"><span class="page-txt">끝 </span><span aria-hidden="true">»</span></span>
   {{- end -}}
 </nav>
 {{- end -}}
