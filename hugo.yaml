@@ -70,8 +70,10 @@ params:
   # 홈 Bento 프로필 카드 요약 태그
   techTopics:
     - "AI"
+    - "APM"
     - "Cloud"
     - "Container"
+    - "Data"
     - "Kubernetes"
     - "DevOps"
     - "Middleware"
@@ -81,6 +83,8 @@ params:
     - "Hobby"
     - "Review"
     - "Book"
+    - "Movie"
+    - "Comics"
 
 taxonomies:
   category: categories

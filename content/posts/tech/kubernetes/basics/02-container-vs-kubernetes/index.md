@@ -1,5 +1,5 @@
 ---
-title: "[Kubernetes] Container vs Kubernetes"
+title: "Container vs Kubernetes"
 date: 2026-04-05T15:40:00+09:00
 draft: false
 track: "tech"

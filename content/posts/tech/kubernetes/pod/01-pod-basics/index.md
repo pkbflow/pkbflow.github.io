@@ -1,5 +1,5 @@
 ---
-title: "[Kubernetes] Pod 기본"
+title: "Pod 기본"
 date: 2026-04-14T21:50:00+09:00
 draft: false
 track: "tech"

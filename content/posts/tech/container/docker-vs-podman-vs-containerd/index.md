@@ -1,13 +1,13 @@
 ---
-title: "[Container] 컨테이너 런타임 Top 3 비교: Docker vs Podman vs containerd"
+title: "컨테이너 런타임 대표 3종 비교: Docker vs Podman vs containerd"
 date: 2026-05-03T21:15:00+09:00
 draft: false
 tags: ["container", "docker", "podman", "containerd", "cri-o"]
-description: "가장 대중적인 컨테이너 도구·런타임 Top 3(Docker, Podman, containerd)의 아키텍처 차이, 보안 특성, Kubernetes 연동 구조와 실무 선택 기준을 정리합니다."
+description: "실무에서 자주 쓰이는 컨테이너 도구·런타임 대표 3종(Docker, Podman, containerd)의 아키텍처 차이, 보안 특성, Kubernetes 연동 구조와 실무 선택 기준을 정리합니다."
 toc: true
 ---
 
-# 컨테이너 런타임 Top 3 비교: Docker vs Podman vs containerd
+# 컨테이너 런타임 대표 3종 비교: Docker vs Podman vs containerd
 
 컨테이너를 처음 접할 때는 대부분 **Docker**로 시작하지만, 실제 Kubernetes 클러스터나 보안 규정이 엄격한 엔터프라이즈 리눅스 환경으로 넘어가면 **containerd**와 **Podman**을 반드시 마주하게 된다.
 
@@ -36,7 +36,7 @@ kubelet → (CRI 직접 호출) → containerd → runc → Container
 
 ---
 
-## 2. Top 3 핵심 비교표
+## 2. 대표 3종 핵심 비교표
 
 | 구분 | Docker | Podman | containerd |
 | --- | --- | --- | --- |

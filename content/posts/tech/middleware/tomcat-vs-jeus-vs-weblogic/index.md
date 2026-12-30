@@ -1,42 +1,42 @@
 ---
-title: "[Middleware] 국내 실무 WAS Top 3 비교: Tomcat vs JEUS vs WebLogic (+ Tomcat 직접 설치·실행)"
+title: "국내 실무 WAS 대표 3종 비교: Tomcat vs JEUS vs WebLogic"
 date: 2026-12-01T01:45:00+09:00
 draft: false
 tags: ["middleware", "was", "tomcat", "jeus", "weblogic", "jboss", "apm"]
-description: "국내 IT·공공·금융 실무에서 가장 많이 쓰이는 WAS Top 3(Apache Tomcat, Tmax JEUS, Oracle WebLogic)의 아키텍처와 장단점을 비교하고, Docker로 Tomcat을 직접 설치해 동작과 핵심 설정을 확인합니다."
+description: "국내 IT·공공·금융 실무에서 자주 비교되는 WAS 대표 3종(Apache Tomcat, Tmax JEUS, Oracle WebLogic)의 아키텍처와 장단점을 비교하고, 현업 엔지니어의 3종 실사용 체감 후기와 APM 핵심 포인트를 정리합니다."
 toc: true
 ---
 
-# 국내 실무 WAS Top 3 비교: Tomcat vs JEUS vs WebLogic
+# 국내 실무 WAS 대표 3종 비교: Tomcat vs JEUS vs WebLogic
 
-Java 기반 백엔드 시스템을 운영하다 보면 웹 서버(Web Server) 뒤에서 비즈니스 로직과 DB 트랜잭션을 처리하는 **WAS(Web Application Server)**를 반드시 다루게 된다.
+Java 기반 백엔드 시스템을 운영하다 보면 웹 서버(Web Server) 뒤에서 비즈니스 로직과 DB 트랜잭션을 처리하는 **WAS**(Web Application Server)를 반드시 다루게 된다.
 
-국내 실무 환경에서는 클라우드·스타트업 진영의 **Apache Tomcat**과, 공공·금융·대기업 상용 진영의 **JEUS(티맥스소프트)**·**WebLogic(Oracle)**이 대표적인 Top 3를 이룬다. 이 글에서는 세 제품의 구조적 차이와 실무 선택 기준을 비교하고, 오픈소스 대표인 **Tomcat을 Docker로 직접 설치해 동작과 핵심 설정(`server.xml`)까지 검증**한다.
+국내 실무 환경에서는 클라우드·스타트업 진영의 **Apache Tomcat**과, 공공·금융·대기업 상용 진영의 **JEUS**(티맥스소프트)·**WebLogic**(Oracle)이 대표적인 3종으로 꼽힌다. 이 글에서는 세 제품의 구조적 차이, 현업 실사용 체감, 그리고 실무 선택·모니터링 기준을 정리한다.
 
 ---
 
 ## 1. Web Server + WAS 기본 아키텍처
 
-실무에서는 정적 리소스 처리, SSL 종료, 로드밸런싱, 보안 격리(DMZ)를 위해 앞단에 **웹 서버(WS)**를 두고 뒷단에 **WAS**를 배치하는 3-Tier 구조를 많이 사용한다.
+실무에서는 정적 리소스 처리, SSL 종료, 로드밸런싱, 보안 격리(DMZ)를 위해 앞단에 **웹 서버**(WS)를 두고 뒷단에 **WAS**를 배치하는 3-Tier 구조를 많이 사용한다.
 
 ```text
 [오픈소스 / 클라우드 표준]
 Client → Nginx / Apache HTTPd ──▶ Apache Tomcat (또는 Spring Boot 내장 Tomcat) → DB
 
 [국내 공공 / 금융 상용 표준]
-Client → WebtoB ──▶ JEUS (Domain / Managed Server 클러스터) → DB
+Client → WebtoB (또는 Apache / Nginx) ──▶ JEUS (Domain / Managed Server 클러스터) → DB
 
 [대형 금융 / 글로벌 엔터프라이즈]
 Client → OHS (Oracle HTTP Server) / Apache ──▶ WebLogic (Admin + Managed Server) → DB
 ```
 
 * **Apache Tomcat**: 엄밀히는 **Servlet/JSP Container**이지만, Spring Framework/Spring Boot와 결합해 실무에서는 가장 널리 쓰이는 경량 WAS 역할을 수행한다.
-* **JEUS**: Jakarta EE(구 Java EE) 전체 스펙을 구현한 국산 상용 Full WAS. 국내 공공·금융권 상용 환경에서 높은 비중으로 쓰이며 보통 같은 벤더의 **WebtoB**와 세트로 구성한다.
+* **JEUS**: Jakarta EE(구 Java EE) 전체 스펙을 구현한 국산 상용 Full WAS. 국내 공공·금융권 상용 환경에서 높은 비중으로 쓰이며, 같은 벤더의 **WebtoB**와 번들·세트로 구성하는 사례가 가장 대표적이다. *(물론 Apache HTTP Server나 Nginx와도 연동 가능하다.)*
 * **Oracle WebLogic**: 대형 은행·보험·통신·제조 계열의 핵심 기간계 시스템에서 오랜 기간 검증된 글로벌 상용 Full WAS.
 
 ---
 
-## 2. 국내 실무 WAS Top 3 핵심 비교표
+## 2. 국내 실무 WAS 대표 3종 핵심 비교표
 
 | 구분 | Apache Tomcat | Tmax JEUS | Oracle WebLogic |
 | --- | --- | --- | --- |
@@ -61,7 +61,7 @@ Client → OHS (Oracle HTTP Server) / Apache ──▶ WebLogic (Admin + Managed
 
 ### Tmax JEUS — 국내 공공·금융의 표준과 한글 기술 지원
 
-* **강점**: WebtoB와 전용 프로토콜로 긴밀히 연동되며, 장애 발생 시 국내 벤더 엔지니어의 신속한 한글 기술 지원과 패치를 받을 수 있다. WebAdmin UI와 `jeusadmin` CLI로 다수 Managed Server를 중앙 제어하기 편리하다.
+* **강점**: WebtoB와 전용 프로토콜로 긴밀히 연동되며(필요 시 Apache HTTP Server의 AJP/`mod_proxy`나 Nginx와도 연동 가능), 장애 발생 시 국내 벤더 엔지니어의 신속한 한글 기술 지원과 패치를 받을 수 있다. WebAdmin UI와 `jeusadmin` CLI로 다수 Managed Server를 중앙 제어하기 편리하다.
 * **주의점**: 상용 라이선스 및 연간 유지보수 비용이 발생하며, 최근 클라우드·MSA 전환 추세에 따라 신규 서비스에서는 Tomcat이나 오픈소스 대안과 비용 대비 효용을 비교 검토하는 경우가 많다.
 
 ---
@@ -76,65 +76,18 @@ Client → OHS (Oracle HTTP Server) / Apache ──▶ WebLogic (Admin + Managed
 
 ---
 
-## 4. 직접 설치 및 동작 확인: Apache Tomcat 10.1 로컬 실습
+## 4. 현업 IT 엔지니어가 3종 WAS를 직접 써보며 느낀 점
 
-JEUS와 WebLogic은 상용 라이선스/평가판 신청이 필요하지만, **Apache Tomcat**은 Docker 한 줄로 즉시 설치해 요청 처리와 핵심 스레드 설정을 검증할 수 있다.
+이론적인 스펙 비교와 별개로, 현업 IT 엔지니어로 일하면서 **Tomcat, JEUS, WebLogic 세 가지를 모두 직접 사용해 본 체감**을 최대한 객관적으로 정리해 보면 각 제품마다 장단점이 분명하게 느껴진다.
 
-### Step 1. Docker로 Tomcat 실행
-
-```bash
-docker run -d \
-  --name tomcat-lab \
-  -p 8081:8080 \
-  tomcat:10.1-jdk21
-```
-
-### Step 2. 샘플 웹 페이지 배포 및 동작 확인
-
-공식 `tomcat` Docker 이미지는 보안상 기본 `webapps/`가 비어 있으므로, 간단한 `ROOT` 컨텍스트 페이지를 만들어 바로 동작을 확인한다.
-
-```bash
-docker exec tomcat-lab bash -c 'mkdir -p /usr/local/tomcat/webapps/ROOT && echo "<h1>PkbFlow Tomcat OK</h1>" > /usr/local/tomcat/webapps/ROOT/index.html'
-```
-
-`curl`로 HTTP 상태 코드와 응답 본문을 확인한다.
-
-```bash
-curl -i http://localhost:8081/
-```
-
-```text
-HTTP/1.1 200
-Content-Type: text/html
-Content-Length: 27
-
-<h1>PkbFlow Tomcat OK</h1>
-```
-
-브라우저에서 `http://localhost:8081/`에 접속해도 `PkbFlow Tomcat OK`가 정상 출력된다.
-
-### Step 3. 실무 핵심 설정(`server.xml`) 확인
-
-WAS 장애 대응과 튜닝 시 가장 먼저 확인하는 `conf/server.xml`의 Connector 설정을 조회한다.
-
-```bash
-docker exec tomcat-lab grep -n -A 5 'Connector port="8080"' /usr/local/tomcat/conf/server.xml
-```
-
-실무 트래픽 튜닝 시 주로 조정하는 4가지 파라미터는 다음과 같다. *(기본값은 Tomcat 버전 및 커넥터 종류(NIO 등)에 따라 다를 수 있다.)*
-
-| 파라미터 | 기본값 | 의미 및 튜닝 포인트 |
-| --- | --- | --- |
-| `maxThreads` | `200` | 동시에 요청을 처리할 최대 워커 스레드 수 (DB 커넥션 풀 크기와 균형 중요) |
-| `maxConnections` | `8192` | NIO Connector가 동시에 수용할 최대 TCP 연결 수 |
-| `acceptCount` | `100` | `maxConnections` 초과 시 OS 백로그 큐에서 대기시킬 연결 수 (초과 시 연결 거부/타임아웃) |
-| `connectionTimeout` | `20000` (ms) | 요청 수신 대기 타임아웃 (느린 클라이언트로 인한 리소스 점유 방지) |
-
-### Step 4. 실습 종료 후 정리
-
-```bash
-docker rm -f tomcat-lab
-```
+* **JEUS & WebLogic 공통 — 관리자 화면(Admin Console)의 운영 접근성**  
+  두 상용 WAS 모두 전용 어드민 관리자 화면이 잘 갖춰져 있어서, WAS 전담 엔지니어가 아니더라도 **인프라 엔지니어 입장에서 상태를 확인하고 설정을 관리하기가 상대적으로 수월**하다는 느낌을 받았다.
+* **JEUS — UI 기반의 뛰어난 관리 편의성**  
+  특히 JEUS의 경우 WebAdmin UI를 통한 조작과 화면 구성 면에서 **관리 편의성이 뛰어나다**는 체감이 컸다.
+* **WebLogic — 다소 무겁지만 안정적인 인상**  
+  WebLogic은 전체적으로 **조금 무거운 느낌**은 있지만, 실제 운영을 겪어 보며 **상대적으로 버그가 적고 안정적으로 버텨준다**는 인상을 받았다.
+* **Apache Tomcat — 확실히 체감되는 경량성**  
+  Tomcat은 상용 WAS처럼 묵직한 관리 구조 없이 가볍게 띄우고 다룰 수 있는 **경량성 자체가 가장 큰 장점**으로 느껴졌다.
 
 ---
 
@@ -146,7 +99,7 @@ docker rm -f tomcat-lab
 
 어떤 WAS를 쓰더라도 **APM(Application Performance Monitoring)** 관점에서 장애 시 먼저 봐야 할 3대 지표는 동일하다.
 
-1. **Active Thread 추이**: `maxThreads` 한계에 근접했다면 외부 API 지연이나 DB 락 대기를 우선 의심한다.
+1. **Active Thread 추이**: 워커 스레드 풀(예: Tomcat의 `maxThreads`) 한계에 근접했다면 외부 API 지연이나 DB 락 대기를 우선 의심한다.
 2. **JDBC Connection Pool (Active / Pending)**: 커넥션 풀 고갈이 WAS 스레드 병목으로 전파되는 경우가 가장 흔하다.
 3. **JVM Heap & GC Pause (STW)**: Full GC가 길어지면 모든 WAS가 동일하게 응답 지연 및 헬스체크 실패를 겪는다.
 

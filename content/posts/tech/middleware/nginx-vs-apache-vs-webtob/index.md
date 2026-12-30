@@ -1,17 +1,17 @@
 ---
-title: "[Middleware] 국내 실무 Web Server Top 3 비교: Nginx vs Apache HTTP vs WebtoB (+ Nginx 직접 설치·실행)"
+title: "국내 실무 Web Server 대표 3종 비교: Nginx vs Apache HTTP vs WebtoB (+ Nginx 직접 설치·실행)"
 date: 2026-12-01T01:55:00+09:00
 draft: false
 tags: ["middleware", "web-server", "nginx", "apache", "webtob", "reverse-proxy"]
-description: "국내 IT·공공·금융 실무에서 가장 많이 쓰이는 웹 서버 Top 3(Nginx, Apache HTTP Server, Tmax WebtoB)의 동시성 처리 모델과 장단점을 비교하고, Docker로 Nginx를 직접 설치해 리버스 프록시 동작까지 확인합니다."
+description: "국내 IT·공공·금융 실무에서 자주 비교되는 웹 서버 대표 3종(Nginx, Apache HTTP Server, Tmax WebtoB)의 동시성 처리 모델과 장단점을 비교하고, Docker로 Nginx를 직접 설치해 리버스 프록시 동작까지 확인합니다."
 toc: true
 ---
 
-# 국내 실무 Web Server Top 3 비교: Nginx vs Apache HTTP vs WebtoB
+# 국내 실무 Web Server 대표 3종 비교: Nginx vs Apache HTTP vs WebtoB
 
-WAS(Tomcat, JEUS, WebLogic) 앞단에 **웹 서버(Web Server)**를 두는 이유는 단순한 정적 파일 서빙을 넘어 **SSL/TLS 종료, 리버스 프록시·로드밸런싱, DMZ 보안 격리, 요청 버퍼링 및 방어**에 있다.
+WAS(Tomcat, JEUS, WebLogic) 앞단에 **웹 서버**(Web Server)를 두는 이유는 단순한 정적 파일 서빙을 넘어 **SSL/TLS 종료, 리버스 프록시·로드밸런싱, DMZ 보안 격리, 요청 버퍼링 및 방어**에 있다.
 
-국내 실무에서는 글로벌 표준 오픈소스 양대 산맥인 **Nginx**와 **Apache HTTP Server**, 그리고 국내 공공·금융권에서 JEUS와 짝을 이루는 국산 상용 **WebtoB(티맥스소프트)**가 Top 3를 형성한다. 세 제품의 처리 구조 차이를 비교한 뒤, **Nginx를 Docker로 직접 띄워 설정 검증(`nginx -t`)과 HTTP 응답까지 확인**한다.
+국내 실무에서는 글로벌 표준 오픈소스 양대 산맥인 **Nginx**와 **Apache HTTP Server**, 그리고 국내 공공·금융권에서 JEUS와 짝을 이루는 국산 상용 **WebtoB**(티맥스소프트)가 대표 3종으로 자주 비교된다. 세 제품의 처리 구조 차이를 비교한 뒤, **Nginx를 Docker로 직접 띄워 설정 검증(`nginx -t`)과 HTTP 응답까지 확인**한다.
 
 ---
 
@@ -32,11 +32,11 @@ Client 요청 → HTH(핸들러) → 정적 처리 또는 전용 채널(JSV) →
 
 * **Nginx**: 소수의 워커 프로세스가 비동기 이벤트 기반으로 대량 동시 접속을 처리해 리버스 프록시·Ingress·API 게이트웨이 앞단에서 압도적 효율을 보인다.
 * **Apache HTTP Server**: 오랜 역사와 풍부한 모듈(`mod_rewrite`, `mod_jk`, `mod_proxy` 등)이 강점이며, `.htaccess` 기반 디렉터리별 설정이 가능해 기존 레거시와 호환성이 높다.
-* **WebtoB**: 티맥스소프트의 상용 웹 서버로, DMZ 구간에서 **JEUS와 전용 프로토콜(JSV)**로 통신하며 보안·장애 격리 및 국내 벤더 기술 지원이 강점이다.
+* **WebtoB**: 티맥스소프트의 상용 웹 서버로, DMZ 구간에서 **JEUS와 전용 프로토콜**(JSV)로 통신하며 보안·장애 격리 및 국내 벤더 기술 지원이 강점이다.
 
 ---
 
-## 2. 국내 실무 Web Server Top 3 핵심 비교표
+## 2. 국내 실무 Web Server 대표 3종 핵심 비교표
 
 | 구분 | Nginx | Apache HTTP Server | Tmax WebtoB |
 | --- | --- | --- | --- |
@@ -71,7 +71,7 @@ Client 요청 → HTH(핸들러) → 정적 처리 또는 전용 채널(JSV) →
 * **주의점**: 설정 파일(`http.m`) 수정 후 `wscfl` 컴파일 절차가 필요해 익숙하지 않으면 실수하기 쉽고, 상용 라이선스 및 유지보수 비용이 수반된다.
 
 > **참고 — 그 외 실무에서 만나는 웹 서버: OHS & Caddy**  
-> Oracle WebLogic 환경에서는 Apache 기반의 **OHS(Oracle HTTP Server)**가 앞단에 자주 쓰이며, 개인 서버·소규모 클라우드에서는 자동 HTTPS(Let's Encrypt)가 기본 내장된 **Caddy**도 빠르게 인기를 얻고 있다.
+> Oracle WebLogic 환경에서는 Apache 기반의 **OHS**(Oracle HTTP Server)가 앞단에 자주 쓰이며, 개인 서버·소규모 클라우드에서는 자동 HTTPS(Let's Encrypt)가 기본 내장된 **Caddy**도 빠르게 인기를 얻고 있다.
 
 ---
 
@@ -90,7 +90,7 @@ docker run -d \
 
 ### Step 2. 헬스체크 & 리버스 프록시 설정 후 문법 검증
 
-운영 실무에서 가장 먼저 습관화해야 할 명령어는 **`nginx -t`(설정 문법 검사)**와 **`nginx -s reload`(무중단 설정 반영)**다. 아래 예시는 `/health` 응답과 백엔드 WAS(`host.docker.internal:8081` 등)로 전달하는 리버스 프록시(`proxy_pass`) 설정을 함께 구성한다.
+운영 실무에서 가장 먼저 습관화해야 할 명령어는 `nginx -t`(설정 문법 검사)와 `nginx -s reload`(무중단 설정 반영)다. 아래 예시는 `/health` 응답과 백엔드 WAS(`host.docker.internal:8081` 등)로 전달하는 리버스 프록시(`proxy_pass`) 설정을 함께 구성한다.
 
 ```bash
 docker exec nginx-lab sh -c 'cat <<"EOF" > /etc/nginx/conf.d/default.conf
@@ -166,4 +166,4 @@ docker rm -f nginx-lab
 * **Nginx**는 비동기 이벤트 기반 아키텍처로 현대 클라우드와 리버스 프록시 환경에서 가장 널리 채택되는 웹 서버 중 하나다.
 * **Apache HTTP Server**는 풍부한 모듈 생태계와 레거시 호환성으로 여전히 현업 곳곳에서 안정적으로 동작한다.
 * **WebtoB**는 국내 공공·금융권에서 JEUS와 결합해 DMZ 보안과 벤더 지원이 필요한 환경의 대표 상용 웹 서버다.
-* 어떤 웹 서버를 운영하든 **버전 헤더 숨김, 앞뒤 타임아웃 일치, 설정 반영 전 문법 검증(`nginx -t` / `apachectl configtest` / `wscfl`)**은 필수 습관이다.
+* 어떤 웹 서버를 운영하든 **버전 헤더 숨김, 앞뒤 타임아웃 일치, 설정 반영 전 문법 검증**(`nginx -t` / `apachectl configtest` / `wscfl`)은 필수 습관이다.

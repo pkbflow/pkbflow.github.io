@@ -13,7 +13,7 @@
       <a href="{{ printf "/%s/" $track | relURL }}">{{ if $isLife }}Life{{ else }}Tech{{ end }}</a>
       {{- with .Params.categories -}}
         <span>/</span>
-        <span>{{ index . 0 }}</span>
+        <a href="{{ printf "/categories/%s/" (index . 0 | urlize) | relURL }}">{{ index . 0 }}</a>
       {{- end -}}
     </nav>
     {{- end -}}

@@ -1,23 +1,23 @@
 ---
-title: "[DevOps] CI/CD 도구 Top 3 비교: GitHub Actions vs GitLab CI vs Jenkins (+ Jenkins 직접 설치·실행)"
+title: "CI/CD 도구 대표 3종 비교: GitHub Actions vs GitLab CI vs Jenkins (+ Jenkins 직접 설치·실행)"
 date: 2026-12-01T01:35:00+09:00
 draft: false
 tags: ["devops", "ci-cd", "github-actions", "gitlab-ci", "jenkins", "argocd"]
-description: "실무에서 가장 많이 쓰이는 CI/CD 도구 Top 3(GitHub Actions, GitLab CI, Jenkins)의 구조와 장단점을 비교하고, Docker로 Jenkins를 직접 설치해 첫 파이프라인 동작까지 확인합니다."
+description: "실무에서 자주 쓰이는 CI/CD 도구 대표 3종(GitHub Actions, GitLab CI, Jenkins)의 구조와 장단점을 비교하고, Docker로 Jenkins를 직접 설치해 첫 파이프라인 동작까지 확인합니다."
 toc: true
 ---
 
-# CI/CD 도구 Top 3 비교: GitHub Actions vs GitLab CI vs Jenkins
+# CI/CD 도구 대표 3종 비교: GitHub Actions vs GitLab CI vs Jenkins
 
-코드를 커밋한 뒤 사람이 매번 직접 빌드하고 서버에 접속해 배포하는 방식은 규모가 커질수록 실수와 장애로 이어진다. 이 과정을 자동화하는 것이 **CI(지속적 통합) / CD(지속적 배포)**이며, 실무에서는 주로 **GitHub Actions**, **GitLab CI**, **Jenkins** 세 가지가 가장 널리 쓰인다.
+코드를 커밋한 뒤 사람이 매번 직접 빌드하고 서버에 접속해 배포하는 방식은 규모가 커질수록 실수와 장애로 이어진다. 이 과정을 자동화하는 것이 **CI/CD**(지속적 통합 · 지속적 배포)이며, 실무에서는 주로 **GitHub Actions**, **GitLab CI**, **Jenkins** 세 가지가 가장 널리 쓰인다.
 
-이 글에서는 Top 3 도구의 아키텍처와 선택 기준을 비교한 뒤, 설치형 대표 주자인 **Jenkins를 Docker로 직접 띄워 첫 파이프라인이 성공(`Finished: SUCCESS`)하는 과정까지 확인**한다.
+이 글에서는 대표 3종 도구의 아키텍처와 선택 기준을 비교한 뒤, 설치형 대표 주자인 **Jenkins를 Docker로 직접 띄워 첫 파이프라인이 성공(`Finished: SUCCESS`)하는 과정까지 확인**한다.
 
 ---
 
 ## 1. 한눈에 보는 아키텍처 차이
 
-세 도구의 가장 큰 차이는 **Git 저장소와의 결합도**와 **직접 서버를 운영해야 하는가(SaaS vs 설치형)**이다.
+세 도구의 가장 큰 차이는 **Git 저장소와의 결합도**와 **직접 서버를 운영해야 하는가**(SaaS vs 설치형)이다.
 
 ```text
 [GitHub Actions]
@@ -36,7 +36,7 @@ Git (GitHub/GitLab 등) ──Webhook──▶ Jenkins Controller ──▶ Agen
 
 ---
 
-## 2. Top 3 핵심 비교표
+## 2. 대표 3종 핵심 비교표
 
 | 구분 | GitHub Actions | GitLab CI/CD | Jenkins |
 | --- | --- | --- | --- |
@@ -183,7 +183,7 @@ Linux ... x86_64 GNU/Linux
 Finished: SUCCESS
 ```
 
-스테이지 뷰(Stage View)에 4개 단계가 모두 초록색으로 통과되고 마지막에 **`Finished: SUCCESS`**가 찍히면 정상 동작 확인 완료다.
+스테이지 뷰(Stage View)에 4개 단계가 모두 초록색으로 통과되고 마지막에 `Finished: SUCCESS`가 찍히면 정상 동작 확인 완료다.
 
 ### Step 4. 실습 종료 후 정리
 
@@ -201,7 +201,7 @@ docker volume rm jenkins_home
 * **기존 사내 인프라·멀티 Git 저장소·복잡한 승인/배치 파이프라인을 자유롭게 제어해야 한다면**: **Jenkins**
 
 > **참고 — Kubernetes 실무에서는 CI와 CD를 나눈다 (Argo CD)**  
-> Kubernetes 운영 환경에서는 GitHub Actions · GitLab CI · Jenkins가 **CI(테스트 → 컨테이너 이미지 빌드 → 레지스트리 푸시)**까지만 담당하고, 실제 클러스터 배포(**CD**)는 **Argo CD**가 Git 매니페스트 변경을 감지해 동기화하는 **GitOps 패턴**이 표준처럼 자리 잡았다. 이렇게 분리하면 CI 서버에 운영 클러스터 관리자 권한을 직접 넘기지 않아도 되어 보안상 유리하다.
+> Kubernetes 운영 환경에서는 GitHub Actions · GitLab CI · Jenkins가 **CI**(테스트 → 컨테이너 이미지 빌드 → 레지스트리 푸시)까지만 담당하고, 실제 클러스터 배포(**CD**)는 **Argo CD**가 Git 매니페스트 변경을 감지해 동기화하는 **GitOps 패턴**이 표준처럼 자리 잡았다. 이렇게 분리하면 CI 서버에 운영 클러스터 관리자 권한을 직접 넘기지 않아도 되어 보안상 유리하다.
 
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "[Kubernetes] kubectl 기본 사용법"
+title: "kubectl 기본 사용법"
 date: 2026-04-11T11:25:00+09:00
 draft: false
 track: "tech"

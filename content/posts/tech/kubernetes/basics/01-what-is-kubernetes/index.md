@@ -1,5 +1,5 @@
 ---
-title: "[Kubernetes] Kubernetes란 무엇인가"
+title: "Kubernetes란 무엇인가"
 date: 2026-04-02T20:15:00+09:00
 draft: false
 track: "tech"

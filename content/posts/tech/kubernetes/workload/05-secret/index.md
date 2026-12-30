@@ -1,5 +1,5 @@
 ---
-title: "[Kubernetes] Secret 기본"
+title: "Secret 기본"
 date: 2026-04-29T22:10:00+09:00
 draft: false
 track: "tech"

@@ -1,15 +1,15 @@
 ---
-title: "[Database] 인메모리 캐시 Top 3 비교: Redis vs Valkey vs Memcached (+ Valkey 직접 설치·실행)"
+title: "인메모리 캐시 대표 3종 비교: Redis vs Valkey vs Memcached (+ Valkey 직접 설치·실행)"
 date: 2026-12-03T01:52:00+09:00
 draft: false
 tags: ["database", "cache", "redis", "valkey", "memcached", "caffeine", "performance"]
-description: "실무 백엔드에서 가장 널리 쓰이는 분산 인메모리 캐시 Top 3(Redis, Valkey, Memcached)의 구조·라이선스·선택 기준을 비교하고, Docker로 Valkey를 직접 띄워 TTL·자료구조·메모리 정책까지 확인합니다."
+description: "실무 백엔드에서 널리 쓰이는 분산 인메모리 캐시 대표 3종(Redis, Valkey, Memcached)의 구조·라이선스·선택 기준을 비교하고, Docker로 Valkey를 직접 띄워 TTL·자료구조·메모리 정책까지 확인합니다."
 toc: true
 ---
 
-# 인메모리 캐시 Top 3 비교: Redis vs Valkey vs Memcached
+# 인메모리 캐시 대표 3종 비교: Redis vs Valkey vs Memcached
 
-트래픽이 늘어나면 가장 먼저 병목이 생기는 곳은 대부분 RDBMS다. 매 요청마다 디스크 I/O와 복잡한 조인을 반복하는 대신, 자주 읽히는 데이터를 메모리에 올려두고 밀리초(ms) 단위로 응답하는 계층이 **인메모리 캐시(In-Memory Cache)**다.
+트래픽이 늘어나면 가장 먼저 병목이 생기는 곳은 대부분 RDBMS다. 매 요청마다 디스크 I/O와 복잡한 조인을 반복하는 대신, 자주 읽히는 데이터를 메모리에 올려두고 밀리초(ms) 단위로 응답하는 계층이 **인메모리 캐시**(In-Memory Cache)다.
 
 실무 분산 캐시 환경에서는 오랫동안 널리 쓰여 온 **Redis**, Redis 7.2.4에서 분기해 Linux Foundation 산하로 자리 잡은 **Valkey**, 그리고 단순·초경량 멀티스레드 캐시의 대표 주자인 **Memcached** 세 가지가 자주 비교된다. 이 글에서는 세 제품의 아키텍처와 라이선스·운영 차이를 정리하고, **Docker로 Valkey를 직접 띄워 기본 캐시 동작과 메모리 정책까지 확인**한다.
 
@@ -29,7 +29,7 @@ Client → WAS → (1) 캐시 조회 (Hit 시 즉시 반환)
 
 ---
 
-## 2. 인메모리 캐시 Top 3 핵심 비교표
+## 2. 인메모리 캐시 대표 3종 핵심 비교표
 
 | 구분 | Redis | Valkey | Memcached |
 | --- | --- | --- | --- |
@@ -71,7 +71,7 @@ Client → WAS → (1) 캐시 조회 (Hit 시 즉시 반환)
 
 ## 4. 직접 설치 및 동작 확인: Valkey 로컬 실습
 
-기존 Redis와 동일한 명령 체계를 유지하는 **Valkey**를 Docker로 띄워, 실무에서 반드시 함께 잡는 **최대 메모리(`maxmemory`) 및 제거 정책(`allkeys-lru`)**을 적용한 뒤 동작을 확인한다.
+기존 Redis와 동일한 명령 체계를 유지하는 **Valkey**를 Docker로 띄워, 실무에서 반드시 함께 잡는 **최대 메모리(`maxmemory`) 및 제거 정책**(`allkeys-lru`)을 적용한 뒤 동작을 확인한다.
 
 ### Step 1. Docker로 Valkey 실행 (메모리 상한 및 LRU 정책 지정)
 
@@ -148,7 +148,7 @@ docker rm -f valkey-lab
 
 1. **`maxmemory` 및 Eviction 정책 미설정**: 기본 설정(`noeviction`)으로 메모리가 가득 차면 모든 쓰기 요청이 OOM 에러를 뱉으며 서비스 장애로 번진다. 순수 캐시라면 `allkeys-lru` 또는 `volatile-lru` 정책을 명시한다.
 2. **Cache Stampede (Thundering Herd)**: 인기 키의 TTL이 만료되는 순간 수천 개의 요청이 동시에 DB로 몰려 DB가 뻗는 현상이다. TTL에 약간의 랜덤 지터(Jitter)를 주거나 분산 락·사전 갱신 전략으로 완화한다.
-3. **운영 중 `KEYS *` 명령 사용 금지**: 싱글 스레드 특성상 수백만 개의 키가 있는 운영 인스턴스에서 `KEYS *`를 치면 그 시간 동안 전체 서비스가 멈춘다. 조회가 필요할 때는 반드시 논블로킹 커서 방식인 **`SCAN`**을 사용한다.
+3. **운영 중 `KEYS *` 명령 사용 금지**: 싱글 스레드 특성상 수백만 개의 키가 있는 운영 인스턴스에서 `KEYS *`를 치면 그 시간 동안 전체 서비스가 멈춘다. 조회가 필요할 때는 반드시 논블로킹 커서 방식인 `SCAN`을 사용한다.
 
 ---
 

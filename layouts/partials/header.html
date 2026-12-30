@@ -1,7 +1,22 @@
 {{- $rel := .RelPermalink -}}
 {{- $isHome := .IsHome -}}
-{{- $isTech := or (hasPrefix $rel "/tech/") (and (eq .Section "posts") (ne (lower (.Params.track | default "tech")) "life")) -}}
-{{- $isLife := or (hasPrefix $rel "/life/") (and (eq .Section "posts") (eq (lower (.Params.track | default "tech")) "life")) -}}
+{{- $catTrack := "" -}}
+{{- if eq .Data.Singular "category" -}}
+  {{- $cPages := .RegularPagesRecursive -}}
+  {{- if eq (len $cPages) 0 }}{{ $cPages = .Pages }}{{ end -}}
+  {{- $hasTech := false -}}
+  {{- $hasLife := false -}}
+  {{- range $cPages -}}
+    {{- if eq (lower (.Params.track | default "tech")) "life" -}}
+      {{- $hasLife = true -}}
+    {{- else -}}
+      {{- $hasTech = true -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if and $hasLife (not $hasTech) }}{{ $catTrack = "life" }}{{ else if and $hasTech (not $hasLife) }}{{ $catTrack = "tech" }}{{ end -}}
+{{- end -}}
+{{- $isTech := or (hasPrefix $rel "/tech/") (eq $catTrack "tech") (and (eq .Section "posts") (ne (lower (.Params.track | default "tech")) "life")) -}}
+{{- $isLife := or (hasPrefix $rel "/life/") (eq $catTrack "life") (and (eq .Section "posts") (eq (lower (.Params.track | default "tech")) "life")) -}}
 {{- $isAbout := hasPrefix $rel "/about/" -}}
 
 <header class="site-header">

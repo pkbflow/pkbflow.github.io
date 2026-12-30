@@ -18,9 +18,24 @@
 
 {{- if gt (len $filtered) 0 -}}
 {{- $paginator := .Paginate $filtered -}}
+{{- $trackCats := slice -}}
+{{- range $name, $taxonomy := site.Taxonomies.categories -}}
+  {{- $count := 0 -}}
+  {{- range $taxonomy.Pages -}}
+    {{- if eq (lower (.Params.track | default "tech")) $track -}}
+      {{- $count = add $count 1 -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if gt $count 0 -}}
+    {{- $trackCats = $trackCats | append (dict "page" $taxonomy.Page "count" $count) -}}
+  {{- end -}}
+{{- end -}}
 <div class="toolbar">
   <div class="chips">
-    <span class="chip is-active{{ if $isLife }} is-life{{ end }}"><span>{{ .Title }}</span><small>{{ len $filtered }}</small></span>
+    <a href="{{ .RelPermalink }}" class="chip is-active{{ if $isLife }} is-life{{ end }}"><span>All {{ .Title }}</span><small>{{ len $filtered }}</small></a>
+    {{- range $trackCats -}}
+    <a href="{{ .page.RelPermalink }}" class="chip{{ if $isLife }} is-life{{ end }}"><span>{{ .page.Title }}</span><small>{{ .count }}</small></a>
+    {{- end -}}
   </div>
   <span class="toolbar-meta">Page {{ $paginator.PageNumber }} / {{ $paginator.TotalPages }} · {{ len $filtered }} posts</span>
 </div>

@@ -1,5 +1,5 @@
 ---
-title: "[Kubernetes] ConfigMap 기본"
+title: "ConfigMap 기본"
 date: 2026-04-26T16:20:00+09:00
 draft: false
 track: "tech"

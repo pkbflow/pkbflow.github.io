@@ -1,23 +1,23 @@
 ---
-title: "[Cloud] 국내 실무 클라우드(CSP) Top 3 비교: AWS vs Microsoft Azure vs Naver Cloud (+ LocalStack AWS 로컬 실습)"
+title: "국내 실무 클라우드(CSP) 대표 3종 비교: AWS vs Microsoft Azure vs Naver Cloud (+ LocalStack AWS 로컬 실습)"
 date: 2026-12-01T02:15:00+09:00
 draft: false
 tags: ["cloud", "aws", "azure", "ncp", "gcp", "localstack", "eks", "aks"]
-description: "국내 민간·대기업·공공·금융 실무에서 가장 많이 쓰이는 클라우드 Top 3(AWS, Microsoft Azure, Naver Cloud Platform)의 서비스 매핑과 선택 기준을 비교하고, Docker LocalStack으로 과금 없이 AWS S3 동작을 직접 확인합니다."
+description: "국내 민간·대기업·공공·금융 실무에서 자주 검토되는 클라우드 대표 3종(AWS, Microsoft Azure, Naver Cloud Platform)의 서비스 매핑과 선택 기준을 비교하고, Docker LocalStack으로 과금 없이 AWS S3 동작을 직접 확인합니다."
 toc: true
 ---
 
-# 국내 실무 클라우드(CSP) Top 3 비교: AWS vs Microsoft Azure vs Naver Cloud
+# 국내 실무 클라우드(CSP) 대표 3종 비교: AWS vs Microsoft Azure vs Naver Cloud
 
-국내 IT 인프라 현장에서 클라우드(CSP, Cloud Service Provider)를 도입할 때 가장 자주 비교하는 3대 플랫폼은 **AWS(Amazon Web Services)**, **Microsoft Azure**, 그리고 국내 공공·금융 특화 강자인 **Naver Cloud Platform(NCP)**이다.
+국내 IT 인프라 현장에서 클라우드(CSP, Cloud Service Provider)를 도입할 때 가장 자주 비교하는 3대 플랫폼은 **AWS**(Amazon Web Services), **Microsoft Azure**, 그리고 국내 공공·금융 특화 강자인 **Naver Cloud Platform**(NCP)이다.
 
-*(참고: 자주 혼동되는 **AKS**는 Microsoft의 클라우드 플랫폼 전체 이름이 아니라, **Microsoft Azure 내부의 관리형 Kubernetes 서비스(Azure Kubernetes Service)**를 뜻한다.)*
+*(참고: 자주 혼동되는 **AKS**는 Microsoft의 클라우드 플랫폼 전체 이름이 아니라, **Microsoft Azure 내부의 관리형 Kubernetes 서비스**(Azure Kubernetes Service)를 뜻한다.)*
 
 이 글에서는 국내 실무 관점으로 세 클라우드의 장단점과 핵심 서비스 이름 매핑을 정리하고, **Docker 기반 LocalStack으로 과금 없이 AWS S3 버킷 생성·파일 업로드 동작을 직접 확인**한다.
 
 ---
 
-## 1. 국내 실무 클라우드 Top 3 핵심 비교표
+## 1. 국내 실무 클라우드 대표 3종 핵심 비교표
 
 | 구분 | AWS | Microsoft Azure | Naver Cloud (NCP) |
 | --- | --- | --- | --- |
@@ -69,7 +69,7 @@ toc: true
 * **주의점**: 글로벌 최첨단 매니지드 서비스 종류나 해외 리전 커버리지는 AWS/Azure 대비 적으므로, 글로벌 진출 서비스라면 AWS/Azure와 역할을 나누는 멀티 클라우드 전략을 검토한다.
 
 > **참고 — 글로벌 3위 GCP(Google Cloud)와 국내 공공 대안(KT·NHN Cloud)**  
-> 글로벌 기준 Top 3에는 **GCP(Google Cloud)**가 들어가며, 국내에서도 **BigQuery(빅데이터 분석)**, **GKE(Kubernetes 완성도)**, **Vertex AI(Gemini)** 강점으로 데이터·AI 팀에서 많이 채택한다. 또한 국내 공공·금융권에서는 NCP와 함께 **KT Cloud**, **NHN Cloud**도 주요 선택지로 경쟁한다.
+> 글로벌 시장에서는 **GCP**(Google Cloud)도 주요 3대 클라우드로 꼽히며, 국내에서도 **BigQuery(빅데이터 분석)**, **GKE(Kubernetes 완성도)**, **Vertex AI(Gemini)** 강점으로 데이터·AI 팀에서 많이 채택한다. 또한 국내 공공·금융권에서는 NCP와 함께 **KT Cloud**, **NHN Cloud**도 주요 선택지로 경쟁한다.
 
 ---
 
@@ -138,5 +138,5 @@ docker rm -f localstack-lab
 
 * **AWS**는 풍부한 서비스 생태계와 국내 인력 풀을 갖춘 대표적인 퍼블릭 클라우드다.
 * **Microsoft Azure**는 대기업 엔터프라이즈 환경(AD/M365/AI)과의 통합성이 강점이며, **AKS**는 그 안의 관리형 Kubernetes 서비스다.
-* **Naver Cloud(NCP)**는 공공·금융 규제 대응, 원화 정산, 국내 특화 서비스에서 확실한 강점을 가진다.
+* **Naver Cloud**(NCP)는 공공·금융 규제 대응, 원화 정산, 국내 특화 서비스에서 확실한 강점을 가진다.
 * 클라우드 서비스 이름은 달라도 **VM · K8s(EKS/AKS/NKS) · Object Storage · Managed DB · VPC · IAM** 6대 축으로 매핑해 두면 어떤 CSP로 옮겨가도 빠르게 적응할 수 있다.

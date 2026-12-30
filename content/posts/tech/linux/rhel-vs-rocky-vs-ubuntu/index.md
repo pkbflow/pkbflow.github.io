@@ -1,13 +1,13 @@
 ---
-title: "[Linux] 국내 실무 서버 OS Top 3 비교: RHEL vs Rocky Linux vs Ubuntu Server (+ Docker로 Rocky·Ubuntu 직접 비교)"
+title: "국내 실무 서버 OS 대표 3종 비교: RHEL vs Rocky Linux vs Ubuntu Server (+ Docker로 Rocky·Ubuntu 직접 비교)"
 date: 2026-12-03T12:48:00+09:00
 draft: false
 tags: ["linux", "os", "rhel", "rocky-linux", "ubuntu", "almalinux", "infra"]
-description: "국내 금융·공공·대기업·클라우드 실무에서 가장 널리 쓰이는 서버 리눅스 Top 3(RHEL, Rocky Linux, Ubuntu Server LTS)의 계보와 운영 명령어 차이를 비교하고, Docker로 Rocky Linux 9과 Ubuntu 24.04를 직접 실행해 확인합니다."
+description: "국내 금융·공공·대기업·클라우드 실무에서 널리 쓰이는 서버 리눅스 대표 3종(RHEL, Rocky Linux, Ubuntu Server LTS)의 계보와 운영 명령어 차이를 비교하고, Docker로 Rocky Linux 9과 Ubuntu 24.04를 직접 실행해 확인합니다."
 toc: true
 ---
 
-# 국내 실무 서버 OS Top 3 비교: RHEL vs Rocky Linux vs Ubuntu Server
+# 국내 실무 서버 OS 대표 3종 비교: RHEL vs Rocky Linux vs Ubuntu Server
 
 인프라나 미들웨어(Web/WAS/DB/Kubernetes)를 운영할 때 가장 먼저 결정하는 기반이 **서버 OS**다. 국내 실무 서버 시장은 크게 **RHEL(Red Hat Enterprise Linux) 계열**과 **Debian(Ubuntu) 계열** 두 갈래로 나뉘며, 그중 **RHEL**, **Rocky Linux**, **Ubuntu Server LTS** 세 가지가 가장 자주 비교된다.
 
@@ -32,7 +32,7 @@ Debian (커뮤니티) → Ubuntu Server LTS (Canonical)
 
 ---
 
-## 2. 국내 실무 서버 OS Top 3 핵심 비교표
+## 2. 국내 실무 서버 OS 대표 3종 핵심 비교표
 
 | 구분 | RHEL (Red Hat) | Rocky Linux | Ubuntu Server LTS |
 | --- | --- | --- | --- |

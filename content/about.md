@@ -10,7 +10,7 @@ toc: false
 
 안녕하세요, **PkbFlow** 블로그를 운영하고 있는 **PKB**입니다.
 
-이 블로그는 **Kubernetes, Database(SQL/PostgreSQL), Java/JVM, 미들웨어 인프라 및 APM** 등 실무에서 직접 이해하고 검증한 기술 내용과 더불어, **스포츠·취미·장비 리뷰·독서·일상 기록**을 함께 쌓아가는 개인 아카이브입니다.
+이 블로그는 **Kubernetes, Database(SQL/PostgreSQL), Java/JVM, 미들웨어 인프라 및 APM** 등 실무에서 직접 이해하고 검증한 기술 내용과 더불어, **스포츠·취미·장비 리뷰·독서·영화·만화·일상 기록**을 함께 쌓아가는 개인 아카이브입니다.
 
 ---
 
@@ -23,7 +23,7 @@ toc: false
 
 ### Life
 - **Sports & Hobby**: 운동, 취미 활동 기록
-- **Review & Book**: 실사용 장비 리뷰, 독서 메모, 일상 회고
+- **Review & Culture**: 실사용 장비 리뷰, 독서·영화·만화 감상, 일상 회고
 
 ---
 

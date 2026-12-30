@@ -1,5 +1,5 @@
 ---
-title: "[Kubernetes] Kubernetes Architecture"
+title: "Kubernetes Architecture"
 date: 2026-04-08T22:10:00+09:00
 draft: false
 track: "tech"

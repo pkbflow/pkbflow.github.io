@@ -1,17 +1,17 @@
 ---
-title: "[Database] 국내 실무 RDBMS Top 3 비교: Oracle vs PostgreSQL vs MySQL (+ PostgreSQL 직접 설치·실행)"
+title: "국내 실무 RDBMS 대표 3종 비교: Oracle vs PostgreSQL vs MySQL (+ PostgreSQL 직접 설치·실행)"
 date: 2026-12-01T02:02:00+09:00
 draft: false
 tags: ["database", "rdbms", "oracle", "postgresql", "mysql", "mariadb", "explain"]
-description: "국내 금융·대기업·클라우드 실무에서 가장 많이 쓰이는 RDBMS Top 3(Oracle, PostgreSQL, MySQL/MariaDB)의 구조와 선택 기준을 비교하고, Docker로 PostgreSQL을 직접 설치해 인덱스 실행 계획(EXPLAIN ANALYZE)까지 검증합니다."
+description: "국내 금융·대기업·클라우드 실무에서 자주 비교되는 RDBMS 대표 3종(Oracle, PostgreSQL, MySQL/MariaDB)의 구조와 선택 기준을 비교하고, Docker로 PostgreSQL을 직접 설치해 인덱스 실행 계획(EXPLAIN ANALYZE)까지 검증합니다."
 toc: true
 ---
 
-# 국내 실무 RDBMS Top 3 비교: Oracle vs PostgreSQL vs MySQL (MariaDB)
+# 국내 실무 RDBMS 대표 3종 비교: Oracle vs PostgreSQL vs MySQL (MariaDB)
 
-애플리케이션 서버는 수평 확장이 비교적 쉽지만, 상태를 저장하는 **데이터베이스(RDBMS)**는 한 번 선택하면 수년 이상 서비스의 성능·비용·안정성을 좌우한다.
+애플리케이션 서버는 수평 확장이 비교적 쉽지만, 상태를 저장하는 **데이터베이스**(RDBMS)는 한 번 선택하면 수년 이상 서비스의 성능·비용·안정성을 좌우한다.
 
-대한민국 실무 시장은 크게 **금융·공공·대기업 핵심망에 널리 쓰이는 Oracle**, **탈오라클(U2L)·클라우드 전환 시 우선 검토되는 PostgreSQL**, 그리고 **국내 IT 서비스·웹 플랫폼에서 대중적인 MySQL(및 MariaDB)**이 대표 3축을 이룬다. 세 DB의 구조와 실무 차이를 비교한 뒤, **PostgreSQL을 Docker로 직접 띄워 테이블 생성부터 `EXPLAIN ANALYZE` 인덱스 검증까지 확인**한다.
+대한민국 실무 시장은 크게 **금융·공공·대기업 핵심망에 널리 쓰이는 Oracle**, **탈오라클(U2L)·클라우드 전환 시 우선 검토되는 PostgreSQL**, 그리고 **국내 IT 서비스·웹 플랫폼에서 대중적인 MySQL**(및 MariaDB)이 대표 3축을 이룬다. 세 DB의 구조와 실무 차이를 비교한 뒤, **PostgreSQL을 Docker로 직접 띄워 테이블 생성부터 `EXPLAIN ANALYZE` 인덱스 검증까지 확인**한다.
 
 ---
 
@@ -36,7 +36,7 @@ SGA (공유 메모리) + Undo Tablespace 기반 MVCC + RAC(Active-Active 클러�
 
 ---
 
-## 2. 국내 실무 RDBMS Top 3 핵심 비교표
+## 2. 국내 실무 RDBMS 대표 3종 핵심 비교표
 
 | 구분 | Oracle Database | PostgreSQL | MySQL / MariaDB |
 | --- | --- | --- | --- |
@@ -71,7 +71,7 @@ SGA (공유 메모리) + Undo Tablespace 기반 MVCC + RAC(Active-Active 클러�
 * **주의점**: 테이블의 PK 크기가 커지면 모든 보조 인덱스(Secondary Index) 용량도 함께 커지므로 PK 설계(단조 증가 정수 등)가 중요하다.
 
 > **참고 — 국내 시장의 또 다른 주자: Tibero & MS SQL Server**  
-> 국내 공공·금융권에서는 Oracle 문법·구조와 높은 호환성을 제공하는 국산 상용 DB **Tibero(티맥스티베로)**가 탈오라클 상용 대안으로 많이 도입되며, Windows/.NET 기반 기업 내부 시스템에서는 **Microsoft SQL Server(MSSQL)**도 꾸준히 사용된다.
+> 국내 공공·금융권에서는 Oracle 문법·구조와 높은 호환성을 제공하는 국산 상용 DB **Tibero**(티맥스티베로)가 탈오라클 상용 대안으로 많이 도입되며, Windows/.NET 기반 기업 내부 시스템에서는 **Microsoft SQL Server**(MSSQL)도 꾸준히 사용된다.
 
 ---
 

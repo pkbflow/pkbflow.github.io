@@ -69,7 +69,7 @@ PowerShell에서 저장소 루트(`pkbflow.github.io`)로 이동한 뒤 실행�
 
 ```yaml
 ---
-title: "[Kubernetes] 글 제목"
+title: "글 제목"
 date: 2026-05-10T21:00:00+09:00
 draft: false
 tags: ["kubernetes", "troubleshooting"]

@@ -58,7 +58,7 @@ $finalTitle = if ($Title) { $Title } else { $Slug }
 if ($Track -eq "tech") {
   $content = @"
 ---
-title: "[$catTitle] $finalTitle"
+title: "$finalTitle"
 date: $now
 draft: false
 tags: ["$catLower"]

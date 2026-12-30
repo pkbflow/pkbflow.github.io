@@ -5,19 +5,65 @@
 {{- end -}}
 {{- $paginator := .Paginate $pages -}}
 
+{{- $listTrack := "" -}}
+{{- if and (eq .Data.Singular "category") (gt (len $pages) 0) -}}
+  {{- $hasTech := false -}}
+  {{- $hasLife := false -}}
+  {{- range $pages -}}
+    {{- if eq (lower (.Params.track | default "tech")) "life" -}}
+      {{- $hasLife = true -}}
+    {{- else -}}
+      {{- $hasTech = true -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if and $hasLife (not $hasTech) -}}
+    {{- $listTrack = "life" -}}
+  {{- else if and $hasTech (not $hasLife) -}}
+    {{- $listTrack = "tech" -}}
+  {{- end -}}
+{{- end -}}
+{{- $isLife := eq $listTrack "life" -}}
+
 <section class="section-head">
-  <span class="eyebrow">{{ if .Data.Singular }}{{ upper .Data.Singular }}{{ else }}ARCHIVE{{ end }}</span>
+  <span class="eyebrow{{ if $isLife }} is-life{{ end }}">
+    {{- if $listTrack -}}{{ upper $listTrack }} · CATEGORY{{- else if .Data.Singular -}}{{ upper .Data.Singular }}{{- else -}}ARCHIVE{{- end -}}
+  </span>
   <h1>{{ .Title }}</h1>
   {{- with .Description }}<p>{{ . }}</p>{{ end -}}
 </section>
 
 <div class="toolbar">
   <div class="chips">
-    <a href="{{ "/" | relURL }}" class="chip">← All Posts</a>
-    {{- range $name, $taxonomy := site.Taxonomies.categories -}}
-    <a href="{{ $taxonomy.Page.RelPermalink }}" class="chip{{ if eq $.Permalink $taxonomy.Page.Permalink }} is-active{{ end }}">
-      <span>{{ $taxonomy.Page.Title }}</span><small>{{ len $taxonomy }}</small>
-    </a>
+    {{- if $listTrack -}}
+      {{- $trackTotal := 0 -}}
+      {{- range where site.RegularPages "Section" "posts" -}}
+        {{- if eq (lower (.Params.track | default "tech")) $listTrack -}}
+          {{- $trackTotal = add $trackTotal 1 -}}
+        {{- end -}}
+      {{- end -}}
+      <a href="{{ printf "/%s/" $listTrack | relURL }}" class="chip{{ if $isLife }} is-life{{ end }}">
+        <span>All {{ title $listTrack }}</span><small>{{ $trackTotal }}</small>
+      </a>
+      {{- range $name, $taxonomy := site.Taxonomies.categories -}}
+        {{- $count := 0 -}}
+        {{- range $taxonomy.Pages -}}
+          {{- if eq (lower (.Params.track | default "tech")) $listTrack -}}
+            {{- $count = add $count 1 -}}
+          {{- end -}}
+        {{- end -}}
+        {{- if gt $count 0 -}}
+        <a href="{{ $taxonomy.Page.RelPermalink }}" class="chip{{ if $isLife }} is-life{{ end }}{{ if eq $.Permalink $taxonomy.Page.Permalink }} is-active{{ end }}">
+          <span>{{ $taxonomy.Page.Title }}</span><small>{{ $count }}</small>
+        </a>
+        {{- end -}}
+      {{- end -}}
+    {{- else -}}
+      <a href="{{ "/" | relURL }}" class="chip">← All Posts</a>
+      {{- range $name, $taxonomy := site.Taxonomies.categories -}}
+      <a href="{{ $taxonomy.Page.RelPermalink }}" class="chip{{ if eq $.Permalink $taxonomy.Page.Permalink }} is-active{{ end }}">
+        <span>{{ $taxonomy.Page.Title }}</span><small>{{ len $taxonomy }}</small>
+      </a>
+      {{- end -}}
     {{- end -}}
   </div>
   <span class="toolbar-meta">{{ len $pages }} posts</span>

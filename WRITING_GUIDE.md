@@ -48,7 +48,7 @@ PowerShell에서 아래처럼 실행하면 **현재 시간 + 양식 + 폴더**�
 
 ```yaml
 ---
-title: "[Container] 글 제목"
+title: "글 제목"
 date: 2026-05-10T21:00:00+09:00
 draft: false
 tags: ["docker", "container"]

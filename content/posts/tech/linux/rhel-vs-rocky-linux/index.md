@@ -1,5 +1,5 @@
 ---
-title: "[Linux] RHEL vs Rocky Linux 핵심 정리: 왜 비슷하고, 실무에서는 무엇이 다른가?"
+title: "RHEL vs Rocky Linux 핵심 정리: 왜 비슷하고, 실무에서는 무엇이 다른가?"
 date: 2026-12-03T12:58:00+09:00
 draft: false
 tags: ["linux", "rhel", "rocky-linux", "centos", "infra", "os"]
@@ -9,9 +9,9 @@ toc: true
 
 # RHEL vs Rocky Linux 핵심 정리: 왜 비슷하고, 실무에서는 무엇이 다른가?
 
-리눅스 서버를 다루다 보면 **RHEL(Red Hat Enterprise Linux)**과 **Rocky Linux**가 명령어(`dnf`, `firewalld`, `systemctl`)부터 디렉터리 구조까지 거의 똑같아서 *"결국 같은 OS 아닌가? 왜 하나는 유료고 하나는 무료지?"* 하고 헷갈리기 쉽다.
+리눅스 서버를 다루다 보면 **RHEL**(Red Hat Enterprise Linux)과 **Rocky Linux**가 명령어(`dnf`, `firewalld`, `systemctl`)부터 디렉터리 구조까지 거의 똑같아서 "결국 같은 OS 아닌가? 왜 하나는 유료고 하나는 무료지?" 하고 헷갈리기 쉽다.
 
-이 글에서는 **왜 둘이 거의 동일하게 동작하는지(탄생 배경)**부터 **실무에서 돈 주고 RHEL을 쓰는 이유와 Rocky Linux를 선택하는 기준**까지 헷갈리는 핵심 포인트만 짚어 정리한다.
+이 글에서는 **왜 둘이 거의 동일하게 동작하는지**(탄생 배경)부터 **실무에서 돈 주고 RHEL을 쓰는 이유와 Rocky Linux를 선택하는 기준**까지 헷갈리는 핵심 포인트만 짚어 정리한다.
 
 ---
 
@@ -27,8 +27,8 @@ Fedora (실험/최신)
 ```
 
 1. 과거에는 **CentOS Linux**가 RHEL의 무료 호환 배포판 역할을 맡아 국내 온프레미스·호스팅 서버에서 엄청나게 많이 쓰였다.
-2. 그러나 Red Hat이 CentOS Linux의 방향을 **CentOS Stream(RHEL의 업스트림)**으로 전환하고 기존 CentOS 7/8의 지원을 종료(EOL)하면서, 무료로 안정적인 RHEL 호환 버전을 쓰던 기업들이 대안을 찾게 되었다.
-3. 이때 CentOS 공동 창시자가 참여해 **"RHEL과 버그 단위까지 호환되는 무료 엔터프라이즈 리눅스"**를 목표로 출범한 프로젝트가 **Rocky Linux**(RESF, Rocky Enterprise Software Foundation 운영)다.
+2. 그러나 Red Hat이 CentOS Linux의 방향을 **CentOS Stream**(RHEL의 업스트림)으로 전환하고 기존 CentOS 7/8의 지원을 종료(EOL)하면서, 무료로 안정적인 RHEL 호환 버전을 쓰던 기업들이 대안을 찾게 되었다.
+3. 이때 CentOS 공동 창시자가 참여해 "**RHEL과 버그 단위까지 호환되는 무료 엔터프라이즈 리눅스**"를 목표로 출범한 프로젝트가 **Rocky Linux**(RESF, Rocky Enterprise Software Foundation 운영)다.
 
 즉, **기술적 뿌리와 패키지 구조는 RHEL에서 출발했기 때문에 사용법이 거의 같고**, 차이는 **비용·기술 지원(SLA)·인증·운영 책임 주체**에서 갈린다.
 
@@ -81,7 +81,7 @@ Fedora (실험/최신)
 
 ### Q4. 그렇다면 실무에서는 언제 RHEL을 쓰고, 언제 Rocky Linux를 쓰나요?
 
-현업에서 가장 흔하고 현실적인 기준은 **"장애 시 벤더 책임(SLA)과 상용 SW 인증이 필요한가?"**다.
+현업에서 가장 흔하고 현실적인 기준은 "**장애 시 벤더 책임(SLA)과 상용 SW 인증이 필요한가?**"다.
 
 | 상황 | 권장 선택 | 이유 |
 | --- | --- | --- |
@@ -119,6 +119,6 @@ Rocky Linux release 9.x (Blue Onyx)
 ## 정리
 
 * **기술적 사용법(`dnf`, `firewalld`, `SELinux`, `systemd`)은 RHEL과 Rocky Linux가 거의 같다.**
-* 둘을 가르는 본질적 차이는 **"유료 구독 기반의 벤더 SLA·상용 SW 공식 인증(RHEL)"** vs **"무료 커뮤니티 기반의 높은 호환성(Rocky Linux)"**이다.
+* 둘을 가르는 본질적 차이는 "**유료 구독 기반의 벤더 SLA·상용 SW 공식 인증(RHEL)**" vs "**무료 커뮤니티 기반의 높은 호환성(Rocky Linux)**"이다.
 * 그래서 실무에서는 **운영 핵심망은 RHEL, 개발·검증·사내 VM 및 학습 환경은 Rocky Linux**로 조합해 쓰는 경우가 매우 많다.
 * 다음 실습에서는 이 Rocky Linux 9 VM 환경에 Jenkins LTS를 직접 설치하고 운영하는 과정을 다룬다.
